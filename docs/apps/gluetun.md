@@ -1,6 +1,5 @@
 ---
 icon: material/docker
-status: outdated
 hide:
   - tags
 tags:
@@ -51,7 +50,7 @@ saltbox_automation:
 
 Gluetun is configured through the [inventory system](../saltbox/inventory/index.md). Review the upstream Gluetun documentation for the values required by your VPN provider, then set the corresponding variables listed in [Role Defaults](#role-defaults).
 
-??? example "Example Gluetun Configs"
+??? example "Example Gluetun Configs (not kept up-to-date)"
 
     Below are some example inventory entries for some common VPN providers. These are intended as templates only and should not be expected to copy and paste without any edits. For a Wireguard implementation, you will typically generate a config file (wg0.conf) with the provider and grab some of the values from that config to configure Gluetun.
 

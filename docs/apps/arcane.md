@@ -225,6 +225,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             - "-U"
             - "{{ lookup('role_var', '_postgres_user_lookup', role='arcane') }}"
           start_period: 20s
+          start_interval: 1s
           interval: 30s
           retries: 5
           timeout: 5s

@@ -150,24 +150,24 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
 
         ```yaml { .sb-show-on-unchecked }
         # Type: int
-        postgres_role_ready_retries: 60
+        postgres_role_ready_retries: 300
         ```
 
         ```yaml { .sb-show-on-checked }
         # Type: int
-        postgres2_ready_retries: 60
+        postgres2_ready_retries: 300
         ```
 
     ??? variable int "`postgres_role_ready_delay`{ .sb-show-on-unchecked }`postgres2_ready_delay`{ .sb-show-on-checked }"
 
         ```yaml { .sb-show-on-unchecked }
         # Type: int
-        postgres_role_ready_delay: 5
+        postgres_role_ready_delay: 1
         ```
 
         ```yaml { .sb-show-on-checked }
         # Type: int
-        postgres2_ready_delay: 5
+        postgres2_ready_delay: 1
         ```
 
 === "Docker"

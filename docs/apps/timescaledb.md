@@ -143,24 +143,24 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
 
         ```yaml { .sb-show-on-unchecked }
         # Type: int
-        timescaledb_role_ready_retries: 60
+        timescaledb_role_ready_retries: 300
         ```
 
         ```yaml { .sb-show-on-checked }
         # Type: int
-        timescaledb2_ready_retries: 60
+        timescaledb2_ready_retries: 300
         ```
 
     ??? variable int "`timescaledb_role_ready_delay`{ .sb-show-on-unchecked }`timescaledb2_ready_delay`{ .sb-show-on-checked }"
 
         ```yaml { .sb-show-on-unchecked }
         # Type: int
-        timescaledb_role_ready_delay: 5
+        timescaledb_role_ready_delay: 1
         ```
 
         ```yaml { .sb-show-on-checked }
         # Type: int
-        timescaledb2_ready_delay: 5
+        timescaledb2_ready_delay: 1
         ```
 
 === "Docker"

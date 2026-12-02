@@ -452,6 +452,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           UMASK: "002"
           USER: "{{ user.name }}"
           PASS: "{{ user.pass }}"
+          PEERPORT: "{{ transmission_port_assignment.ports.peer | string }}"
         ```
 
         ```yaml { .sb-show-on-checked }
@@ -463,6 +464,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           UMASK: "002"
           USER: "{{ user.name }}"
           PASS: "{{ user.pass }}"
+          PEERPORT: "{{ transmission_port_assignment.ports.peer | string }}"
         ```
 
     ??? variable dict "`transmission_role_docker_envs_custom`{ .sb-show-on-unchecked }`transmission2_docker_envs_custom`{ .sb-show-on-checked }"

@@ -334,6 +334,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             - "-U"
             - "{{ lookup('role_var', '_postgres_user', role='authentik', default=lookup('role_var', '_docker_env_user', role='postgres'), default_if_empty=true) }}"
           start_period: 20s
+          start_interval: 1s
           interval: 30s
           retries: 5
           timeout: 5s

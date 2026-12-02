@@ -159,6 +159,30 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         mariadb2_docker_env_db: "saltbox"
         ```
 
+    ??? variable int "`mariadb_role_ready_retries`{ .sb-show-on-unchecked }`mariadb2_ready_retries`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: int
+        mariadb_role_ready_retries: 600
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: int
+        mariadb2_ready_retries: 600
+        ```
+
+    ??? variable int "`mariadb_role_ready_delay`{ .sb-show-on-unchecked }`mariadb2_ready_delay`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: int
+        mariadb_role_ready_delay: 1
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: int
+        mariadb2_ready_delay: 1
+        ```
+
 === "Migration Settings"
 
     ??? variable string "`mariadb_role_docker_envs_mysql_root_password`{ .sb-show-on-unchecked }`mariadb2_docker_envs_mysql_root_password`{ .sb-show-on-checked }"

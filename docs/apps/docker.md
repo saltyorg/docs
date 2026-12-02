@@ -152,23 +152,11 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
     ??? variable bool "`docker_create_image_prune`"
 
         ```yaml
-        # Toggles pruning of dangling images after container creation.
+        # Toggles pruning of unused images older than 24 hours.
+        # The prune runs once, after all roles in the run have finished,
+        # if the run created at least one container.
         # Type: bool (true/false)
         docker_create_image_prune: true
-        ```
-
-    ??? variable bool "`docker_create_image_prune_delay`"
-
-        ```yaml
-        # Type: bool (true/false)
-        docker_create_image_prune_delay: true
-        ```
-
-    ??? variable int "`docker_create_image_prune_delay_timeout`"
-
-        ```yaml
-        # Type: int
-        docker_create_image_prune_delay_timeout: 10
         ```
 
 === "Ports"

@@ -526,7 +526,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Type: list
         tracearr_role_docker_volumes_default:
           - "{{ lookup('role_var', '_paths_location', role='tracearr') }}/backup:/data/backup"
-          - "{{ lookup('role_var', '_paths_location', role='tracearr') }}/image-cache:/app/data/image-cache"
+          - "{{ lookup('role_var', '_paths_location', role='tracearr') }}/image-cache:/data/tracearr/image-cache"
         ```
 
     ??? variable list "`tracearr_role_docker_volumes_custom`"

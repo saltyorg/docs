@@ -329,8 +329,11 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           # IP address that is reported to the tracker
           - { option: "network.local_address.set", value: "{{ ip_address_public }}" }
           # Ports
-          - { option: "network.port_range.set", value: "{{ rflood_port_assignment.ports.peer }}-{{ rflood_port_assignment.ports.peer }}" }
-          - { option: "dht.port.set", value: "{{ rflood_port_assignment.ports.dht }}" }
+          - { option: "network.listen.port.set", value: "{{ rflood_port_assignment.ports.peer }}" }
+          - { option: "dht.override_port.set", value: "{{ rflood_port_assignment.ports.dht }}" }
+          # Port settings written by earlier versions of this role that rTorrent 0.16 no longer accepts
+          - { option: "network.port_range.set", state: "absent" }
+          - { option: "dht.port.set", state: "absent" }
           # Enable / Disable Public Trackers
           - { option: "dht.mode.set", value: "{{ lookup('role_var', '_config_public_trackers', role='rflood') | ternary('on', 'disable') }}" }
           - { option: "trackers.use_udp.set", value: "{{ lookup('role_var', '_config_public_trackers', role='rflood') | ternary('yes', 'no') }}" }
@@ -346,8 +349,11 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           # IP address that is reported to the tracker
           - { option: "network.local_address.set", value: "{{ ip_address_public }}" }
           # Ports
-          - { option: "network.port_range.set", value: "{{ rflood_port_assignment.ports.peer }}-{{ rflood_port_assignment.ports.peer }}" }
-          - { option: "dht.port.set", value: "{{ rflood_port_assignment.ports.dht }}" }
+          - { option: "network.listen.port.set", value: "{{ rflood_port_assignment.ports.peer }}" }
+          - { option: "dht.override_port.set", value: "{{ rflood_port_assignment.ports.dht }}" }
+          # Port settings written by earlier versions of this role that rTorrent 0.16 no longer accepts
+          - { option: "network.port_range.set", state: "absent" }
+          - { option: "dht.port.set", state: "absent" }
           # Enable / Disable Public Trackers
           - { option: "dht.mode.set", value: "{{ lookup('role_var', '_config_public_trackers', role='rflood') | ternary('on', 'disable') }}" }
           - { option: "trackers.use_udp.set", value: "{{ lookup('role_var', '_config_public_trackers', role='rflood') | ternary('yes', 'no') }}" }

@@ -13,9 +13,9 @@ saltbox_automation:
       url: https://siloserver.org/docs
       type: documentation
       purpose: manual
-    - name: Releases
+    - name: Versions
       url: https://github.com/Silo-Server/silo-server/pkgs/container/silo-server
-      type: github
+      type: docker
       purpose: release
     - name: Community
       url: https://discord.gg/4RxuUQAEnW
@@ -53,7 +53,7 @@ saltbox_automation:
 
 ## Pre-deployment
 
-??? warning "Migrating from the multi-container role"
+???+warning "Migrating from the multi-container role"
 
     Earlier versions of this role ran PostgreSQL and Redis in separate `silo-postgres` and `silo-redis` containers. The role now deploys Silo's single-container image, which bundles both and keeps its data in `/opt/silo/config`. `sb install sandbox-silo` refuses to run on an install that still uses the old layout.
 

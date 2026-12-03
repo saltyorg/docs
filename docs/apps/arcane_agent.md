@@ -40,7 +40,7 @@ saltbox_automation:
 
 [:fontawesome-brands-docker:**Versions**](https://ghcr.io/getarcaneapp/agent){ .md-button .md-button--stretch }
 
-[:fontawesome-solid-comments:**Community**](https://discord.gg/WyXYpdyV3Z){ .md-button .md-button--stretch }
+[:fontawesome-brands-discord:**Community**](https://discord.gg/WyXYpdyV3Z){ .md-button .md-button--stretch }
 
 </div>
 

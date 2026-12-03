@@ -14,7 +14,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://github.com/jmbannon/ytdl-sub/pkgs/container/ytdl-sub
+      url: https://ghcr.io/jmbannon/ytdl-sub
       type: docker
       purpose: release
     - name: Community

@@ -14,7 +14,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://github.com/orgs/tofatv/packages/container/package/tofa
+      url: https://ghcr.io/tofatv/tofa
       type: docker
       purpose: release
     - name: Community
@@ -42,7 +42,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://docs.tofa.tv){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://github.com/orgs/tofatv/packages/container/package/tofa){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/tofatv/tofa){ .md-button .md-button--stretch }
 
 [:fontawesome-brands-discord:**Community**](https://tofa.tv/discord){ .md-button .md-button--stretch }
 

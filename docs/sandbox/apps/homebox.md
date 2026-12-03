@@ -13,7 +13,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://github.com/sysadminsmedia/homebox/pkgs/container/homebox
+      url: https://ghcr.io/sysadminsmedia/homebox
       type: docker
       purpose: release
     - name: Community
@@ -39,7 +39,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://homebox.software/en/quick-start.html){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://github.com/sysadminsmedia/homebox/pkgs/container/homebox){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/sysadminsmedia/homebox){ .md-button .md-button--stretch }
 
 [:fontawesome-solid-comments:**Community**](){ .md-button .md-button--stretch }
 

@@ -13,7 +13,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://github.com/-/mealie-recipes/packages/container/package/mealie
+      url: https://ghcr.io/mealie-recipes/mealie
       type: docker
       purpose: release
     - name: Community
@@ -39,7 +39,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://docs.mealie.io/documentation/getting-started/introduction){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://github.com/-/mealie-recipes/packages/container/package/mealie){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/mealie-recipes/mealie){ .md-button .md-button--stretch }
 
 [:fontawesome-solid-comments:**Community**](){ .md-button .md-button--stretch }
 

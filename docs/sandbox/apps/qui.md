@@ -14,7 +14,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://github.com/autobrr/qui/pkgs/container/qui
+      url: https://ghcr.io/autobrr/qui
       type: docker
       purpose: release
     - name: Community
@@ -40,7 +40,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://github.com/autobrr/qui/blob/main/README.md#configuration){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://github.com/autobrr/qui/pkgs/container/qui){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/autobrr/qui){ .md-button .md-button--stretch }
 
 [:fontawesome-brands-discord:**Community**](https://discord.autobrr.com/qui){ .md-button .md-button--stretch }
 

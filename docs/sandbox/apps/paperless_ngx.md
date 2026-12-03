@@ -14,7 +14,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://hub.docker.com/r/paperlessngx/paperless-ngx/tags
+      url: https://ghcr.io/paperless-ngx/paperless-ngx
       type: docker
       purpose: release
     - name: Community
@@ -40,7 +40,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://paperless-ngx.readthedocs.io/en/latest/index.html){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://hub.docker.com/r/paperlessngx/paperless-ngx/tags){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/paperless-ngx/paperless-ngx){ .md-button .md-button--stretch }
 
 [:fontawesome-solid-comments:**Community**](){ .md-button .md-button--stretch }
 

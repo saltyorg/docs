@@ -13,7 +13,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://hub.docker.com/r/florider89/joplin-server/tags
+      url: https://hub.docker.com/r/joplin/server/tags
       type: docker
       purpose: release
     - name: Community
@@ -39,7 +39,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://joplinapp.org/desktop){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://hub.docker.com/r/florider89/joplin-server/tags){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://hub.docker.com/r/joplin/server/tags){ .md-button .md-button--stretch }
 
 [:fontawesome-solid-comments:**Community**](){ .md-button .md-button--stretch }
 

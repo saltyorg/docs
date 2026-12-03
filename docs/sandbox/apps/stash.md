@@ -13,7 +13,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://github.com/hotio/stash/pkgs/container/stash
+      url: https://ghcr.io/hotio/stash
       type: docker
       purpose: release
     - name: Community
@@ -39,7 +39,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://docs.stashapp.cc){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://github.com/hotio/stash/pkgs/container/stash){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/hotio/stash){ .md-button .md-button--stretch }
 
 [:fontawesome-solid-comments:**Community**](https://docs.stashapp.cc/#support){ .md-button .md-button--stretch }
 

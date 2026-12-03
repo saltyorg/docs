@@ -13,7 +13,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://hub.docker.com/_/adminer//tags
+      url: https://hub.docker.com/_/adminer/tags
       type: docker
       purpose: release
     - name: Community
@@ -39,7 +39,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://github.com/vrana/adminer/#readme){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://hub.docker.com/_/adminer//tags){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://hub.docker.com/_/adminer/tags){ .md-button .md-button--stretch }
 
 [:fontawesome-solid-comments:**Community**](){ .md-button .md-button--stretch }
 

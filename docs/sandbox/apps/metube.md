@@ -13,7 +13,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://github.com/alexta69/metube/pkgs/container/metube
+      url: https://ghcr.io/alexta69/metube
       type: docker
       purpose: release
     - name: Community
@@ -38,7 +38,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://github.com/alexta69/metube/pkgs/container/metube){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/alexta69/metube){ .md-button .md-button--stretch }
 
 [:fontawesome-solid-comments:**Community**](https://github.com/alexta69/metube/discussions){ .md-button .md-button--stretch }
 

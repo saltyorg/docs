@@ -12,7 +12,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://github.com/hotio/rflood/pkgs/container/rflood
+      url: https://ghcr.io/hotio/rflood
       type: docker
       purpose: release
     - name: Community
@@ -38,7 +38,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://github.com/hotio/rflood/pkgs/container/rflood){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/hotio/rflood){ .md-button .md-button--stretch }
 
 [:fontawesome-brands-discord:**Community**](https://hotio.dev/discord){ .md-button .md-button--stretch }
 

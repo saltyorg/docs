@@ -14,7 +14,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://hub.docker.com/r/dzikoysk/reposilite/tags
+      url: https://ghcr.io/dzikoysk/reposilite
       type: docker
       purpose: release
     - name: Community
@@ -40,7 +40,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://reposilite.com/guide/about){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://hub.docker.com/r/dzikoysk/reposilite/tags){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/dzikoysk/reposilite){ .md-button .md-button--stretch }
 
 [:fontawesome-solid-comments:**Community**](){ .md-button .md-button--stretch }
 

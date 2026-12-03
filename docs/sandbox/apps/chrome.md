@@ -14,7 +14,7 @@ saltbox_automation:
       type: manual
       purpose: manual
     - name: Versions
-      url: https://console.cloud.google.com/artifacts/docker/zenika-hub/us/gcr.io/alpine-chrome
+      url: https://hub.docker.com/r/zenika/alpine-chrome/tags
       type: docker
       purpose: release
     - name: Community
@@ -40,7 +40,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://console.cloud.google.com/artifacts/docker/zenika-hub/us/gcr.io/alpine-chrome){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://hub.docker.com/r/zenika/alpine-chrome/tags){ .md-button .md-button--stretch }
 
 [:fontawesome-solid-comments:**Community**](){ .md-button .md-button--stretch }
 

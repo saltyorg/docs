@@ -13,7 +13,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://hub.docker.com/r/advplyr/audiobookshelf/tags
+      url: https://ghcr.io/advplyr/audiobookshelf
       type: docker
       purpose: release
     - name: Community
@@ -39,7 +39,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://www.audiobookshelf.org/docs){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://hub.docker.com/r/advplyr/audiobookshelf/tags){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/advplyr/audiobookshelf){ .md-button .md-button--stretch }
 
 [:fontawesome-solid-comments:**Community**](){ .md-button .md-button--stretch }
 

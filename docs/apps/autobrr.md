@@ -11,7 +11,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://github.com/autobrr/autobrr/pkgs/container/autobrr
+      url: https://ghcr.io/autobrr/autobrr
       type: docker
       purpose: release
     - name: Community
@@ -37,7 +37,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://autobrr.com/configuration/indexers){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://github.com/autobrr/autobrr/pkgs/container/autobrr){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/autobrr/autobrr){ .md-button .md-button--stretch }
 
 [:fontawesome-brands-discord:**Community**](https://discord.autobrr.com){ .md-button .md-button--stretch }
 

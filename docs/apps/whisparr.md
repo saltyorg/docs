@@ -11,7 +11,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://github.com/hotio/whisparr/pkgs/container/whisparr
+      url: https://ghcr.io/hotio/whisparr
       type: docker
       purpose: release
     - name: Community
@@ -37,7 +37,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://wiki.servarr.com/en/whisparr/quick-start-guide){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://github.com/hotio/whisparr/pkgs/container/whisparr){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/hotio/whisparr){ .md-button .md-button--stretch }
 
 [:fontawesome-brands-discord:**Community**](https://whisparr.com/discord){ .md-button .md-button--stretch }
 

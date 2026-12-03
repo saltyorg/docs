@@ -14,7 +14,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://github.com/linkwarden/linkwarden/pkgs/container/linkwarden
+      url: https://ghcr.io/linkwarden/linkwarden
       type: docker
       purpose: release
     - name: Community
@@ -40,7 +40,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://docs.linkwarden.app){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://github.com/linkwarden/linkwarden/pkgs/container/linkwarden){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/linkwarden/linkwarden){ .md-button .md-button--stretch }
 
 [:fontawesome-brands-discord:**Community**](https://discord.gg/CtuYV47nuJ){ .md-button .md-button--stretch }
 

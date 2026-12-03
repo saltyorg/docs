@@ -11,7 +11,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://github.com/hotio/radarr/pkgs/container/radarr
+      url: https://ghcr.io/hotio/radarr
       type: docker
       purpose: release
     - name: Community
@@ -37,7 +37,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://wiki.servarr.com/radarr){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://github.com/hotio/radarr/pkgs/container/radarr){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/hotio/radarr){ .md-button .md-button--stretch }
 
 [:fontawesome-brands-discord:**Community**](https://radarr.video/discord){ .md-button .md-button--stretch }
 

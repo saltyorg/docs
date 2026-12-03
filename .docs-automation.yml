@@ -341,37 +341,35 @@ docker_metadata:
   icon: material/docker
   release_link:
     name: Versions
-  overrides:
-    ghcr.io/imagegenius/immich:
-      url: https://github.com/imagegenius/docker-immich/pkgs/container/immich
-      type: docker
   rules:
-    - pattern: '^ghcr\.io/([^/]+)/([^/]+)$'
-      url: https://github.com/$1/$2/pkgs/container/$2
-      type: docker
-    - pattern: '^lscr\.io/linuxserver/([^/]+)$'
-      url: https://hub.docker.com/r/linuxserver/$1/tags
-      type: docker
     - pattern: '^public\.ecr\.aws/([^/]+)/([^/]+)$'
       url: https://gallery.ecr.aws/$1/$2
+      type: docker
+    - pattern: '^registry\.gitlab\.com/([^/]+)/([^/]+)$'
+      url: https://gitlab.com/$1/$2/container_registry
       type: docker
     - pattern: '^codeberg\.org/([^/]+)/([^/]+)$'
       url: https://codeberg.org/$1/-/packages/container/$2/versions
       type: docker
+    - pattern: '^(?:docker\.io/)?([^/]+)/([^/]+)$'
+      url: https://hub.docker.com/r/$1/$2/tags
+      type: docker
+    - pattern: '^lscr\.io/linuxserver/([^/]+)$'
+      url: https://hub.docker.com/r/linuxserver/$1/tags
+      type: docker
     - pattern: '^docker\.io/library/([^/]+)$'
       url: https://hub.docker.com/_/$1/tags
-      type: docker
-    - pattern: '^docker\.io/([^/]+)/([^/]+)$'
-      url: https://hub.docker.com/r/$1/$2/tags
-      type: docker
-    - pattern: '^([^/]+)/([^/]+)$'
-      url: https://hub.docker.com/r/$1/$2/tags
       type: docker
     - pattern: '^([^/]+)$'
       url: https://hub.docker.com/_/$1/tags
       type: docker
+    - pattern: '^lscr\.io/linuxserver-labs/([^/]+)$'
+      url: https://ghcr.io/linuxserver-labs/$1
+      type: docker
+    - pattern: '^ghcr\.io/.*$'
+      url: https://$0
+      type: docker
   ignore:
-    - gcr.io/cadvisor/cadvisor
     - docker.n8n.io/n8nio/n8n
     - docker.elastic.co/elasticsearch/elasticsearch
 

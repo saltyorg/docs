@@ -11,7 +11,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://github.com/hotio/tautulli/pkgs/container/tautulli
+      url: https://ghcr.io/hotio/tautulli
       type: docker
       purpose: release
     - name: Community
@@ -37,7 +37,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://github.com/Tautulli/Tautulli/wiki){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://github.com/hotio/tautulli/pkgs/container/tautulli){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/hotio/tautulli){ .md-button .md-button--stretch }
 
 [:fontawesome-brands-discord:**Community**](https://tautulli.com/discord){ .md-button .md-button--stretch }
 

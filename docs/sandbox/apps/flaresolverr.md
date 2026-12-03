@@ -14,7 +14,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://hub.docker.com/r/flaresolverr/flaresolverr/tags
+      url: https://ghcr.io/flaresolverr/flaresolverr
       type: docker
       purpose: release
     - name: Community
@@ -40,7 +40,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://github.com/FlareSolverr/FlareSolverr){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://hub.docker.com/r/flaresolverr/flaresolverr/tags){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/flaresolverr/flaresolverr){ .md-button .md-button--stretch }
 
 [:fontawesome-brands-github:**Community**](https://github.com/FlareSolverr/FlareSolverr/discussions){ .md-button .md-button--stretch }
 

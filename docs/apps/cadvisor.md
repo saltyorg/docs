@@ -14,7 +14,7 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://console.cloud.google.com/artifacts/docker/cadvisor/us/gcr.io/cadvisor
+      url: https://ghcr.io/google/cadvisor
       type: docker
       purpose: release
     - name: Community
@@ -40,7 +40,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://github.com/google/cadvisor/tree/master/docs){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://console.cloud.google.com/artifacts/docker/cadvisor/us/gcr.io/cadvisor){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/google/cadvisor){ .md-button .md-button--stretch }
 
 [:fontawesome-solid-comments:**Community**](){ .md-button .md-button--stretch }
 

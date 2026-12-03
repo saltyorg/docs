@@ -13,12 +13,12 @@ saltbox_automation:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://github.com/getarcaneapp/agent/pkgs/container/agent
+      url: https://ghcr.io/getarcaneapp/agent
       type: docker
       purpose: release
     - name: Community
       url: https://discord.gg/WyXYpdyV3Z
-      type: community
+      type: discord
       purpose: community
   project_description:
     name: Arcane Agent
@@ -38,7 +38,7 @@ saltbox_automation:
 
 [:fontawesome-solid-book-open:**Manual**](https://getarcane.app/docs/remote/environments){ .md-button .md-button--stretch }
 
-[:fontawesome-brands-docker:**Versions**](https://github.com/getarcaneapp/agent/pkgs/container/agent){ .md-button .md-button--stretch }
+[:fontawesome-brands-docker:**Versions**](https://ghcr.io/getarcaneapp/agent){ .md-button .md-button--stretch }
 
 [:fontawesome-solid-comments:**Community**](https://discord.gg/WyXYpdyV3Z){ .md-button .md-button--stretch }
 

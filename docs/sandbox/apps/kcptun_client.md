@@ -57,3 +57,6 @@ saltbox_automation:
 ```shell
 sb install sandbox-kcptun-client
 ```
+
+<!-- BEGIN SALTBOX MANAGED VARIABLES SECTION -->
+<!-- END SALTBOX MANAGED VARIABLES SECTION -->

@@ -101,3 +101,6 @@ Visit <https://grafana.iYOUR_DOMAIN_NAMEi>.
 7. You can find an example dashboard [here](https://raw.githubusercontent.com/thezak48/Varken/develop/dashboard_overseerr.json) which can be uploaded or pasted into Grafana to import.
 
 - For app specific instructions refer to the [grafana role](../../apps/grafana.md) and the upstream documentation
+
+<!-- BEGIN SALTBOX MANAGED VARIABLES SECTION -->
+<!-- END SALTBOX MANAGED VARIABLES SECTION -->

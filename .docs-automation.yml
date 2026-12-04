@@ -50,7 +50,6 @@ blacklist:
       - "sure_worker"  # internal helper documented by sure
       # Deprecated roles
       - "booklore"  # deprecated
-      - "silo" # disabled
       - "unifi"  # deprecated
       - "hoarder"  # deprecated
       - "plex_meta_manager"  # deprecated

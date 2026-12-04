@@ -99,21 +99,28 @@ Copy the js and css files from where pip installed the files (use a throwaway ve
         </a>
     </td>
     <td align="center" style="word-wrap: break-word; width: 150.0; height: 150.0">
-        <a href=https://github.com/GiorgioBrux>
-            <img src=https://avatars.githubusercontent.com/u/18328525?v=4 width="100;"  alt=GiorgioBrux/>
-            <br />
-            <sub style="font-size:14px"><b>GiorgioBrux</b></sub>
-        </a>
-    </td>
-    <td align="center" style="word-wrap: break-word; width: 150.0; height: 150.0">
         <a href=https://github.com/grostim>
             <img src=https://avatars.githubusercontent.com/u/3714755?v=4 width="100;"  alt=grostim/>
             <br />
             <sub style="font-size:14px"><b>grostim</b></sub>
         </a>
     </td>
+    <td align="center" style="word-wrap: break-word; width: 150.0; height: 150.0">
+        <a href=https://github.com/After-Shock>
+            <img src=https://avatars.githubusercontent.com/u/17056047?v=4 width="100;"  alt=Sully/>
+            <br />
+            <sub style="font-size:14px"><b>Sully</b></sub>
+        </a>
+    </td>
 </tr>
 <tr>
+    <td align="center" style="word-wrap: break-word; width: 150.0; height: 150.0">
+        <a href=https://github.com/GiorgioBrux>
+            <img src=https://avatars.githubusercontent.com/u/18328525?v=4 width="100;"  alt=GiorgioBrux/>
+            <br />
+            <sub style="font-size:14px"><b>GiorgioBrux</b></sub>
+        </a>
+    </td>
     <td align="center" style="word-wrap: break-word; width: 150.0; height: 150.0">
         <a href=https://github.com/kwissss>
             <img src=https://avatars.githubusercontent.com/u/16555169?v=4 width="100;"  alt=kris/>
@@ -126,13 +133,6 @@ Copy the js and css files from where pip installed the files (use a throwaway ve
             <img src=https://avatars.githubusercontent.com/u/19479111?v=4 width="100;"  alt=Turbo/>
             <br />
             <sub style="font-size:14px"><b>Turbo</b></sub>
-        </a>
-    </td>
-    <td align="center" style="word-wrap: break-word; width: 150.0; height: 150.0">
-        <a href=https://github.com/After-Shock>
-            <img src=https://avatars.githubusercontent.com/u/17056047?v=4 width="100;"  alt=Sully/>
-            <br />
-            <sub style="font-size:14px"><b>Sully</b></sub>
         </a>
     </td>
     <td align="center" style="word-wrap: break-word; width: 150.0; height: 150.0">

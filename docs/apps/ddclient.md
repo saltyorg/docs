@@ -9,8 +9,6 @@ tags:
   - cloudflare
   - dns
 saltbox_automation:
-  sections:
-    inventory: false
   app_links:
     - name: Manual
       url: https://ddclient.net/general

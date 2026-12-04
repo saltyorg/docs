@@ -7,15 +7,13 @@ tags:
   - monitoring
   - analytics
 saltbox_automation:
-  sections:
-    inventory: false
   app_links:
     - name: Manual
       url:
       type: documentation
       purpose: manual
     - name: Versions
-      url: https://github.com/thezak48/Varken/pkgs/container/varken
+      url: https://ghcr.io/thezak48/varken
       type: docker
       purpose: release
     - name: Community

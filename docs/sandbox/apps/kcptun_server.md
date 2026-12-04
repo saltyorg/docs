@@ -9,8 +9,6 @@ tags:
   - tunnel
   - networking
 saltbox_automation:
-  sections:
-    inventory: false
   app_links:
     - name: Manual
       url: https://github.com/xtaci/kcptun

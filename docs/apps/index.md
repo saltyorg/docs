@@ -235,6 +235,7 @@ tags:
 | [Photoprism](../sandbox/apps/photoprism.md)       |        `sandbox-photoprism`        |             `sandbox_roles`              |
 | [Stash](../sandbox/apps/stash.md)                 |          `sandbox-stash`           |             `sandbox_roles`              |
 | [Tubearchivist](../sandbox/apps/tubearchivist.md) |      `sandbox-tubearchivist`       |             `sandbox_roles`              |
+| [TubeHaus](../sandbox/apps/tubehaus.md)           |         `sandbox-tubehaus`         |             `sandbox_roles`              |
 
 ### Tag Editor
 

@@ -19,33 +19,37 @@ tags:
 
 Recommended or frequently requested configuration patterns.
 
-## Tags
+## Role lists
+
+???+note
+
+    List values must be role names, not run tags. For example, you would use `your_spotify`, not its run tag `your-spotify`. By convention, role names use underscores where run tags use hyphens.
 
 ```yaml
 ##### Enabling different media servers, downloaders and indexers #####
-media_servers_enabled: ["emby"]
-download_clients_enabled: ["deluge", "nzbget"]
-download_indexers_enabled: ["prowlarr"]
+media_servers_enabled: [emby]
+download_clients_enabled: [deluge, nzbget]
+download_indexers_enabled: [prowlarr]
 ```
 
 ```yaml
 #### Customize the saltbox tag (sb install saltbox) - No sandbox roles
-saltbox_roles: ["media_server", "download_clients", "download_indexers", "autoscan", "tautulli", "seerr", "portainer", "organizr", "sonarr", "radarr", "lidarr", "iperf3", "glances", "btop"]
+saltbox_roles: [media_server, download_clients, download_indexers, autoscan, tautulli, seerr, portainer, organizr, sonarr, radarr, lidarr, iperf3, glances, btop]
 ```
 
 ```yaml
 #### Customize the mediabox tag (sb install mediabox) - No sandbox roles
-mediabox_roles: ["media_server", "autoscan", "iperf3", "glances", "btop"]
+mediabox_roles: [media_server, autoscan, iperf3, glances, btop]
 ```
 
 ```yaml
-#### Customize the feeerbox tag (sb install feederbox) - No sandbox roles
-feederbox_roles: ["download_clients", "download_indexers", "portainer", "organizr", "sonarr", "radarr", "iperf3", "glances", "btop"]
+#### Customize the feederbox tag (sb install feederbox) - No sandbox roles
+feederbox_roles: [download_clients, download_indexers, portainer, organizr, sonarr, radarr, iperf3, glances, btop]
 ```
 
 ```yaml
 #### Customize the sandbox-roles tag (sb install sandbox-roles)
-sandbox_roles: ["kometa", "jellystat"]
+sandbox_roles: [kometa, jellystat]
 ```
 
 ## Routing

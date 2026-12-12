@@ -82,6 +82,21 @@
             ]
         },
         {
+            "description": "sb-docs and sb releases for the automation workflow: a pull request each, never merged automatically",
+            "matchManagers": [
+                "custom.regex"
+            ],
+            "matchDepNames": [
+                "saltyorg/docs-automation",
+                "saltyorg/sb-go"
+            ],
+            "automerge": false,
+            "labels": [
+                "dependencies",
+                "automation"
+            ]
+        },
+        {
             "description": "Shared workflow result actions",
             "matchManagers": [
                 "github-actions"
@@ -95,6 +110,19 @@
                 "dependencies",
                 "github-actions"
             ]
+        }
+    ],
+    "customManagers": [
+        {
+            "description": "Binaries the automation workflow installs from a pinned release",
+            "customType": "regex",
+            "managerFilePatterns": [
+                "/^\\.github/workflows/automation\\.yml$/"
+            ],
+            "matchStrings": [
+                "repo: (?<depName>saltyorg/(?:docs-automation|sb-go))\\n\\s+tag: (?<currentValue>\\S+)"
+            ],
+            "datasourceTemplate": "github-releases"
         }
     ],
     "rebaseWhen": "conflicted",

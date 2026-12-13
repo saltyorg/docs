@@ -31,7 +31,7 @@ Always provide detailed context and relevant logs. This can include but is not l
 
 -   What you have tried: `sb update`, `sb install ...`, `docker restart ...`, etc.
 -   Saltbox logs in `/srv/git/Saltbox/`, Traefik logs in `/opt/traefik`
--   Output of `sb docker ps`, `sb docker logs`, `docker inspect ...`, `sb logs`
+-   Output of `sb docker ps`, `docker logs <container>`, `docker inspect ...`, `sb logs`
 -   Your [Inventory](../saltbox/inventory/index.md) content, output of `sb diag`
 -   Output of `curl http://traefik:8080/api/http/routers/xROLE_NAMEx@docker` with the problem app
 -   Output of `dig`, `curl`, `ping` with the problem FQDN

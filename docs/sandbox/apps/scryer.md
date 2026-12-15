@@ -60,4 +60,4 @@ Visit <https://scryer.iYOUR_DOMAIN_NAMEi>.
 
 The role places Scryer behind Authelia by default. Scryer's own login is off on a fresh install; see the upstream [first-run setup](https://www.scryer.media/scryer/docs/installation/) if you want to enable it as well.
 
-`/mnt` is mounted into the container, so libraries and download folders use the same `/mnt/unionfs/...` paths as the other Saltbox apps and imports can hardlink.
+Saltbox mounts `/mnt` into the container, so libraries and download folders use the same `/mnt/unionfs/...` paths as the other Saltbox apps and imports can hardlink.

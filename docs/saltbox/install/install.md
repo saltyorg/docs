@@ -43,18 +43,6 @@ The following must be run while logged in as root.
     wget -qO- https://install.saltbox.dev | sudo -H bash && cd /srv/git/saltbox
     ```
 
-=== "curl (verbose)"
-
-    ```shell
-    curl -sL https://install.saltbox.dev | sudo -H bash -s -- -v && cd /srv/git/saltbox
-    ```
-
-=== "wget (verbose)"
-
-    ```shell
-    wget -qO- https://install.saltbox.dev | sudo -H bash -s -- -v && cd /srv/git/saltbox
-    ```
-
 ## Step 2: Configuration
 
 Make sure you fill out the following configuration files before proceeding. Each file is located in `/srv/git/saltbox`

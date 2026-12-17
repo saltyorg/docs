@@ -42,18 +42,6 @@ Start by installing dependencies.
     wget -qO- https://install.saltbox.dev | sudo -H bash; cd /srv/git/saltbox
     ```
 
-=== "curl (verbose)"
-
-    ```shell
-    curl -sL https://install.saltbox.dev | sudo -H bash -s -- -v; cd /srv/git/saltbox
-    ```
-
-=== "wget (verbose)"
-
-    ```shell
-    wget -qO- https://install.saltbox.dev | sudo -H bash -s -- -v; cd /srv/git/saltbox
-    ```
-
 ### Configuration files
 
 Next retrieve the configuration files from a backup by following the instructions below. Note that the instructions are different if you used the restore service or not.

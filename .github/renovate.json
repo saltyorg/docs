@@ -98,7 +98,7 @@
       "matchPackageNames": [
         "!saltyorg/github-actions",
         "!saltyorg/docs-automation",
-        "!saltyorg/sb-go"
+        "!saltyorg/sb-rust"
       ],
       "groupName": "CI tooling",
       "schedule": [
@@ -140,7 +140,7 @@
       "description": "sb-docs and sb releases for the automation workflow: a pull request each, never merged automatically",
       "matchDepNames": [
         "saltyorg/docs-automation",
-        "saltyorg/sb-go"
+        "saltyorg/sb-rust"
       ],
       "automerge": false,
       "labels": [
@@ -173,7 +173,8 @@
         "/^\\.github/workflows/automation\\.yml$/"
       ],
       "matchStrings": [
-        "repo: (?<depName>saltyorg/(?:docs-automation|sb-go))\\n\\s+tag: (?<currentValue>\\S+)"
+        "repo: (?<depName>saltyorg/docs-automation)\\n\\s+tag: (?<currentValue>\\S+)",
+        "SB_REPO: (?<depName>saltyorg/sb-rust)\\n\\s+SB_TAG: (?<currentValue>\\S+)"
       ],
       "datasourceTemplate": "github-releases"
     },

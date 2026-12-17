@@ -1,143 +1,200 @@
 {
-    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": [
-        "config:recommended",
-        ":semanticCommits",
-        ":separateMajorReleases",
-        ":ignoreUnstable",
-        "helpers:pinGitHubActionDigestsToSemver"
-    ],
-    "prConcurrentLimit": 0,
-    "prHourlyLimit": 0,
-    "ansible": {
-        "enabled": false
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":separateMajorReleases",
+    ":ignoreUnstable",
+    "helpers:pinGitHubActionDigestsToSemver"
+  ],
+  "prConcurrentLimit": 0,
+  "prHourlyLimit": 0,
+  "ansible": {
+    "enabled": false
+  },
+  "labels": [
+    "dependencies"
+  ],
+  "rebaseWhen": "conflicted",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "minimumReleaseAge": "0 days",
+    "addLabels": [
+      "security",
+      "vulnerability"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Automerge non-major updates once the PR docs build and checks pass",
+      "matchUpdateTypes": [
+        "digest",
+        "pinDigest",
+        "patch",
+        "minor"
+      ],
+      "automerge": true,
+      "automergeType": "pr",
+      "automergeStrategy": "rebase",
+      "platformAutomerge": false,
+      "minimumReleaseAge": "3 days"
     },
-    "labels": [
-        "dependencies"
-    ],
-    "packageRules": [
-        {
-            "description": "Major pip requirements updates",
-            "matchManagers": [
-                "pip_requirements"
-            ],
-            "matchFileNames": [
-                "requirements.txt"
-            ],
-            "matchUpdateTypes": [
-                "major"
-            ],
-            "labels": [
-                "dependencies",
-                "pip",
-                "major"
-            ]
-        },
-        {
-            "description": "pip requirements",
-            "matchManagers": [
-                "pip_requirements"
-            ],
-            "matchFileNames": [
-                "requirements.txt"
-            ],
-            "groupName": "requirements-saltbox-docs",
-            "matchUpdateTypes": [
-                "minor",
-                "patch"
-            ],
-            "labels": [
-                "dependencies",
-                "pip",
-                "saltbox"
-            ]
-        },
-        {
-            "description": "Major GitHub Actions updates",
-            "matchManagers": [
-                "github-actions"
-            ],
-            "matchUpdateTypes": [
-                "major"
-            ],
-            "labels": [
-                "dependencies",
-                "github-actions",
-                "major"
-            ]
-        },
-        {
-            "description": "GitHub Actions updates",
-            "matchManagers": [
-                "github-actions"
-            ],
-            "groupName": "github-actions",
-            "matchUpdateTypes": [
-                "minor",
-                "patch"
-            ],
-            "labels": [
-                "dependencies",
-                "github-actions"
-            ]
-        },
-        {
-            "description": "sb-docs and sb releases for the automation workflow: a pull request each, never merged automatically",
-            "matchManagers": [
-                "custom.regex"
-            ],
-            "matchDepNames": [
-                "saltyorg/docs-automation",
-                "saltyorg/sb-go"
-            ],
-            "automerge": false,
-            "labels": [
-                "dependencies",
-                "automation"
-            ]
-        },
-        {
-            "description": "Shared workflow result actions",
-            "matchManagers": [
-                "github-actions"
-            ],
-            "matchPackageNames": [
-                "saltyorg/github-actions"
-            ],
-            "pinDigests": false,
-            "groupName": "workflow-result-actions",
-            "labels": [
-                "dependencies",
-                "github-actions"
-            ]
-        }
-    ],
-    "customManagers": [
-        {
-            "description": "Binaries the automation workflow installs from a pinned release",
-            "customType": "regex",
-            "managerFilePatterns": [
-                "/^\\.github/workflows/automation\\.yml$/"
-            ],
-            "matchStrings": [
-                "repo: (?<depName>saltyorg/(?:docs-automation|sb-go))\\n\\s+tag: (?<currentValue>\\S+)"
-            ],
-            "datasourceTemplate": "github-releases"
-        }
-    ],
-    "rebaseWhen": "conflicted",
-    "vulnerabilityAlerts": {
-        "enabled": true,
-        "addLabels": [
-            "security",
-            "vulnerability"
-        ]
+    {
+      "description": "Major pip requirements updates",
+      "matchManagers": [
+        "pip_requirements"
+      ],
+      "matchFileNames": [
+        "requirements.txt"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "labels": [
+        "dependencies",
+        "pip",
+        "major"
+      ]
     },
-    "commitMessageAction": "Update",
-    "commitMessageTopic": "{{depName}}",
-    "commitMessageExtra": "to {{newVersion}}",
-    "prBodyTemplate": "{{{header}}}{{{table}}}{{{notes}}}{{{changelogs}}}{{{configDescription}}}{{{controls}}}{{{footer}}}",
-    "lockFileMaintenance": {
-        "enabled": true
+    {
+      "description": "pip requirements",
+      "matchManagers": [
+        "pip_requirements"
+      ],
+      "matchFileNames": [
+        "requirements.txt"
+      ],
+      "groupName": "requirements-saltbox-docs",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "labels": [
+        "dependencies",
+        "pip",
+        "saltbox"
+      ]
+    },
+    {
+      "description": "Major GitHub Actions updates",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "labels": [
+        "dependencies",
+        "github-actions",
+        "major"
+      ]
+    },
+    {
+      "description": "Batch non-major third-party GitHub Actions updates weekly; majors stay separate manual PRs",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "!saltyorg/github-actions",
+        "!saltyorg/docs-automation",
+        "!saltyorg/sb-go"
+      ],
+      "groupName": "CI tooling",
+      "schedule": [
+        "* 0-5 * * 1"
+      ],
+      "matchUpdateTypes": [
+        "digest",
+        "pinDigest",
+        "minor",
+        "patch"
+      ],
+      "labels": [
+        "dependencies",
+        "github-actions"
+      ]
+    },
+    {
+      "description": "Batch non-major Renovate validator updates with CI tooling",
+      "matchPackageNames": [
+        "renovate"
+      ],
+      "groupName": "CI tooling",
+      "schedule": [
+        "* 0-5 * * 1"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
+    },
+    {
+      "description": "Digest pins keep the current release and have no release timestamp, so skip the release age wait",
+      "matchUpdateTypes": [
+        "pinDigest"
+      ],
+      "minimumReleaseAge": "0 days"
+    },
+    {
+      "description": "sb-docs and sb releases for the automation workflow: a pull request each, never merged automatically",
+      "matchDepNames": [
+        "saltyorg/docs-automation",
+        "saltyorg/sb-go"
+      ],
+      "automerge": false,
+      "labels": [
+        "dependencies",
+        "automation"
+      ]
+    },
+    {
+      "description": "Shared workflow result actions stay on published tags and are reviewed manually",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "saltyorg/github-actions"
+      ],
+      "pinDigests": false,
+      "automerge": false,
+      "groupName": "workflow-result-actions",
+      "labels": [
+        "dependencies",
+        "github-actions"
+      ]
     }
+  ],
+  "customManagers": [
+    {
+      "description": "Binaries the automation workflow installs from a pinned release",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/automation\\.yml$/"
+      ],
+      "matchStrings": [
+        "repo: (?<depName>saltyorg/(?:docs-automation|sb-go))\\n\\s+tag: (?<currentValue>\\S+)"
+      ],
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "description": "Track the Renovate release that validates this config in CI",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/renovate-config\\.yml$/"
+      ],
+      "matchStrings": [
+        "RENOVATE_VERSION: (?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "renovate",
+      "datasourceTemplate": "npm"
+    }
+  ],
+  "commitMessageAction": "Update",
+  "commitMessageTopic": "{{depName}}",
+  "commitMessageExtra": "to {{newVersion}}",
+  "prBodyTemplate": "{{{header}}}{{{table}}}{{{notes}}}{{{changelogs}}}{{{configDescription}}}{{{controls}}}{{{footer}}}",
+  "lockFileMaintenance": {
+    "enabled": true
+  }
 }

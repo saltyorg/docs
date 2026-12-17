@@ -1,0 +1,34 @@
+name: Renovate config
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/renovate.json
+      - .github/workflows/renovate-config.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/renovate.json
+      - .github/workflows/renovate-config.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renovate-config-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      RENOVATE_VERSION: 45.30.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate .github/renovate.json strictly
+        run: npx --yes --package "renovate@$RENOVATE_VERSION" -- renovate-config-validator --strict .github/renovate.json

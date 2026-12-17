@@ -155,5 +155,20 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Type: list
         sysctl_remove_settings:
           - fs.file-max
+          - kernel.numa_balancing
+          - net.core.busy_poll
+          - net.core.busy_read
+          - net.core.optmem_max
+          - net.core.rmem_default
+          - net.core.wmem_default
+          - net.ipv4.conf.all.rp_filter
+          - net.ipv4.conf.default.rp_filter
+          - net.ipv4.ip_local_port_range
+          - net.ipv4.tcp_fastopen
+          - net.ipv4.tcp_keepalive_intvl
+          - net.ipv4.tcp_keepalive_probes
+          - net.ipv4.tcp_keepalive_time
+          - net.ipv4.tcp_syncookies
+          - net.ipv6.conf.all.accept_redirects
         ```
 <!-- END SALTBOX MANAGED VARIABLES SECTION -->

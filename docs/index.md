@@ -28,35 +28,38 @@ hide:
 
 ```
 $ sb --help
-Saltbox CLI                                                                                                           
-         
-  USAGE  
-         
-    sb [command] [--flags]  
-            
-  COMMANDS  
-            
-    bench                         Runs bench.sh benchmark
-    branch [branch_name]          Change the branch used by Saltbox
-    branch-sandbox [branch_name]  Change the branch used by Sandbox
-    diag                          Runs Saltbox diagnostics role
-    docker [command]              Manage Docker containers managed by Saltbox
-    edit [command]                Edit Saltbox configuration files
-    fact                          Manage Saltbox configuration facts
-    install [tags] [--flags]      Runs Ansible playbooks with specified tags
-    list [query] [--flags]        List available Saltbox, Sandbox or Saltbox-mod tags
-    logs                          Display logs of managed systemd services
-    motd [--flags]                Display system information
-    reinstall-facts [--flags]     Reinstall the Rust saltbox.fact file
-    reinstall-python [--flags]    Reinstall the Python version used by Saltbox and related Ansible virtual environment using uv
-    reinstall-venv [--flags]      Reinstall the Ansible virtual environment
-    update [--flags]              Update Saltbox & Sandbox
-    validate-config [--flags]     Validate Saltbox configuration files
-    version [--flags]             Print Saltbox CLI version
-         
-  FLAGS  
-         
-    -h --help                     Help for sb
+Saltbox CLI
+
+  USAGE
+
+    sb [command] [--flags]
+
+  COMMANDS
+
+    announcements                    Display announcements from announcement files
+    bench                            Benchmarks this server's system, disk and network
+    branch <name> [--flags]          Change the branch used by Saltbox
+    branch-sandbox <name> [--flags]  Change the branch used by Sandbox
+    diag                             Runs Saltbox diagnostics role
+    docker [command]                 Manage Docker containers managed by Saltbox
+    edit [command] [--flags]         Edit Saltbox configuration files
+    fact [command]                   Manage Saltbox configuration facts
+    help [command]                   Print this message or the help of the given subcommand(s)
+    install <tags> [--flags]         Runs Ansible playbooks with specified tags
+    list [query] [--flags]           List available Saltbox, Sandbox or Saltbox-mod tags
+    logs                             Display logs of managed systemd services
+    motd [--flags]                   Display system information
+    reinstall-facts                  Reinstall the Rust saltbox.fact file
+    reinstall-python                 Reinstall Saltbox's Python and its Ansible virtual environment using uv
+    reinstall-venv                   Reinstall the Ansible virtual environment
+    update [--flags]                 Update Saltbox & Sandbox
+    validate-config [--flags]        Validate Saltbox configuration files
+    version [--flags]                Print Saltbox CLI version
+
+  FLAGS
+
+    --color                          Controls when to use color (auto)
+    -h --help                        Help for sb
 ```
 
 <!-- END SALTBOX MANAGED CLI SECTION -->

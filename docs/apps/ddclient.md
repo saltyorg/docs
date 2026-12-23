@@ -92,6 +92,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         ddclient_name: ddclient
         ```
 
+=== "Paths"
+
+    ??? variable string "`ddclient_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        ddclient_role_paths_folder: "{{ ddclient_name }}"
+        ```
+
+    ??? variable string "`ddclient_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        ddclient_role_paths_location: "{{ server_appdata_path }}/{{ ddclient_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable list "`ddclient_role_roles_default`"

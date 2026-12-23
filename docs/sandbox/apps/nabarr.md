@@ -82,6 +82,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         nabarr_name: nabarr
         ```
 
+=== "Paths"
+
+    ??? variable string "`nabarr_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        nabarr_role_paths_folder: "{{ nabarr_name }}"
+        ```
+
+    ??? variable string "`nabarr_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        nabarr_role_paths_location: "{{ server_appdata_path }}/{{ nabarr_role_paths_folder }}"
+        ```
+
 === "Docker"
 
     <h5>Container</h5>

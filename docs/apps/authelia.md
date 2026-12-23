@@ -101,6 +101,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         authelia_name: authelia
         ```
 
+=== "Paths"
+
+    ??? variable string "`authelia_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        authelia_role_paths_folder: "{{ authelia_name }}"
+        ```
+
+    ??? variable string "`authelia_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        authelia_role_paths_location: "{{ server_appdata_path }}/{{ authelia_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     This section is organized into multiple subsections
@@ -1053,6 +1069,15 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             authelia_role_password_policy_zxcvbn_min_score: "3"
             ```
 
+=== "Redis"
+
+    ??? variable string "`authelia_role_redis_name`"
+
+        ```yaml
+        # Type: string
+        authelia_role_redis_name: "authelia-redis"
+        ```
+
 === "Web"
 
     ??? variable string "`authelia_role_web_subdomain`"
@@ -1295,9 +1320,9 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
 
         ```yaml
         # Type: string
-        authelia_role_depends_on: "{{ 'authelia-redis,lldap'
+        authelia_role_depends_on: "{{ lookup('role_var', '_redis_name', role='authelia') ~ ',lldap'
                                    if (lookup('role_var', '_authentication_backend', role='authelia') == 'ldap')
-                                   else 'authelia-redis' }}"
+                                   else lookup('role_var', '_redis_name', role='authelia') }}"
         ```
 
     ??? variable string "`authelia_role_depends_on_delay`"
@@ -2034,6 +2059,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         authelia_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`authelia_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        authelia_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`authelia_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        authelia_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`authelia_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        authelia_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`authelia_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        authelia_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`authelia_role_traefik_crowdsec_enabled`"

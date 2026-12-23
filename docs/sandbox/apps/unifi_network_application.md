@@ -126,6 +126,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         unifi_network_application_name: unifi
         ```
 
+=== "Paths"
+
+    ??? variable string "`unifi_network_application_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        unifi_network_application_role_paths_folder: "{{ unifi_network_application_name }}"
+        ```
+
+    ??? variable string "`unifi_network_application_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        unifi_network_application_role_paths_location: "{{ server_appdata_path }}/{{ unifi_network_application_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`unifi_network_application_mongo_user`"
@@ -1172,6 +1188,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         unifi_network_application_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`unifi_network_application_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        unifi_network_application_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`unifi_network_application_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        unifi_network_application_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`unifi_network_application_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        unifi_network_application_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`unifi_network_application_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        unifi_network_application_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`unifi_network_application_role_traefik_crowdsec_enabled`"

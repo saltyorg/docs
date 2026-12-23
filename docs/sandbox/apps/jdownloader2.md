@@ -95,6 +95,32 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         jdownloader2_name: jdownloader2
         ```
 
+=== "Paths"
+
+    ??? variable string "`jdownloader2_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        jdownloader2_role_paths_folder: "{{ jdownloader2_name }}"
+        ```
+
+    ??? variable string "`jdownloader2_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        jdownloader2_role_paths_location: "{{ server_appdata_path }}/{{ jdownloader2_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`jdownloader2_role_vnc_password`"
+
+        ```yaml
+        # Password for JDownloader's web desktop.
+        # Type: string
+        jdownloader2_role_vnc_password: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`jdownloader2_role_web_subdomain`"
@@ -266,7 +292,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           TZ: "{{ tz }}"
           DISPLAY_WIDTH: "1280"
           DISPLAY_HEIGHT: "768"
-          VNC_PASSWORD: "{{ user.pass }}"
+          VNC_PASSWORD: "{{ lookup('role_var', '_vnc_password', role='jdownloader2') | string }}"
           CLEAN_TMP_DIR: "1"
           UMASK: "000"
           ENABLE_CJK_FONT: "1"
@@ -1080,6 +1106,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         jdownloader2_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`jdownloader2_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        jdownloader2_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`jdownloader2_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        jdownloader2_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`jdownloader2_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        jdownloader2_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`jdownloader2_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        jdownloader2_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`jdownloader2_role_traefik_crowdsec_enabled`"

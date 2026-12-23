@@ -83,7 +83,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
 1.  !!! example "Example override"
 
         ```yaml
-        teslamate_secret_key: "custom_value"
+        teslamate_name: "custom_value"
         ```
 
     !!! warning "Avoid overriding variables ending in `_default`"
@@ -91,6 +91,31 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         When overriding variables that end in `_default` (like `teslamate_docker_envs_default`), you replace the entire default configuration. Future updates that add new default values will not be applied to your setup, potentially breaking functionality.
 
         Instead, use the corresponding `_custom` variable (like `teslamate_docker_envs_custom`) to add your changes. Custom values are merged with defaults, ensuring you receive updates.
+
+=== "Basics"
+
+    ??? variable string "`teslamate_name`"
+
+        ```yaml
+        # Type: string
+        teslamate_name: teslamate
+        ```
+
+=== "Paths"
+
+    ??? variable string "`teslamate_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        teslamate_role_paths_folder: "{{ teslamate_name }}"
+        ```
+
+    ??? variable string "`teslamate_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        teslamate_role_paths_location: "{{ server_appdata_path }}/{{ teslamate_role_paths_folder }}"
+        ```
 
 === "Settings"
 
@@ -1171,6 +1196,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         teslamate_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`teslamate_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        teslamate_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`teslamate_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        teslamate_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`teslamate_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        teslamate_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`teslamate_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        teslamate_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`teslamate_role_traefik_crowdsec_enabled`"

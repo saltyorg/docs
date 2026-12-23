@@ -98,6 +98,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         fireflyiii_name: fireflyiii
         ```
 
+=== "Paths"
+
+    ??? variable string "`fireflyiii_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        fireflyiii_role_paths_folder: "{{ fireflyiii_name }}"
+        ```
+
+    ??? variable string "`fireflyiii_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        fireflyiii_role_paths_location: "{{ server_appdata_path }}/{{ fireflyiii_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`fireflyiii_role_mariadb_name`"
@@ -319,7 +335,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           APP_LOG_LEVEL: "notice"
           AUDIT_LOG_LEVEL: "emergency"
           DB_CONNECTION: "mysql"
-          DB_HOST: "{{ fireflyiii_name }}-mariadb"
+          DB_HOST: "{{ lookup('role_var', '_mariadb_name', role='fireflyiii') }}"
           DB_PORT: "3306"
           DB_DATABASE: fireflyiii
           DB_USERNAME: "root"
@@ -402,7 +418,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
 
         ```yaml
         # Type: string
-        fireflyiii_role_depends_on: "{{ fireflyiii_name }}-mariadb"
+        fireflyiii_role_depends_on: "{{ lookup('role_var', '_mariadb_name', role='fireflyiii') }}"
         ```
 
     ??? variable string "`fireflyiii_role_depends_on_delay`"
@@ -1137,6 +1153,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         fireflyiii_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`fireflyiii_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        fireflyiii_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`fireflyiii_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        fireflyiii_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`fireflyiii_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        fireflyiii_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`fireflyiii_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        fireflyiii_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`fireflyiii_role_traefik_crowdsec_enabled`"

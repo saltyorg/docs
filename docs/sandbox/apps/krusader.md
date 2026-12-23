@@ -90,6 +90,33 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         krusader_name: krusader
         ```
 
+=== "Paths"
+
+    ??? variable string "`krusader_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        krusader_role_paths_folder: "{{ krusader_name }}"
+        ```
+
+    ??? variable string "`krusader_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        krusader_role_paths_location: "{{ server_appdata_path }}/{{ krusader_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`krusader_role_vnc_password`"
+
+        ```yaml
+        # Password for Krusader's web desktop. It must be at least 6 characters;
+        # a shorter one leaves the desktop without a password.
+        # Type: string
+        krusader_role_vnc_password: "{{ user.pass }}"
+        ```
+
 === "Docker Socket Proxy"
 
     ??? variable dict "`krusader_role_docker_socket_proxy_envs`"
@@ -263,7 +290,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           TZ: "{{ tz }}"
           PUID: "{{ uid }}"
           PGID: "{{ gid }}"
-          VNC_PASSWORD: "{{ user.pass }}"
+          VNC_PASSWORD: "{{ lookup('role_var', '_vnc_password', role='krusader') | string }}"
           DOCKER_HOST: "tcp://{{ krusader_name }}-docker-socket-proxy:2375"
           WEBPAGE_TITLE: "Krusader File Manager Web"
           TEMP_FOLDER: "/tmp"
@@ -1075,6 +1102,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         krusader_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`krusader_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        krusader_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`krusader_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        krusader_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`krusader_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        krusader_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`krusader_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        krusader_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`krusader_role_traefik_crowdsec_enabled`"

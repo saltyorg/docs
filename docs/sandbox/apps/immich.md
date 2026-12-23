@@ -102,6 +102,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         immich_name: immich
         ```
 
+=== "Paths"
+
+    ??? variable string "`immich_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        immich_role_paths_folder: "{{ immich_name }}"
+        ```
+
+    ??? variable string "`immich_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        immich_role_paths_location: "{{ server_appdata_path }}/{{ immich_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`immich_role_photos_location`"
@@ -1197,6 +1213,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         immich_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`immich_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        immich_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`immich_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        immich_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`immich_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        immich_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`immich_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        immich_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`immich_role_traefik_crowdsec_enabled`"

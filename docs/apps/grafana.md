@@ -86,6 +86,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         grafana_name: grafana
         ```
 
+=== "Paths"
+
+    ??? variable string "`grafana_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        grafana_role_paths_folder: "{{ grafana_name }}"
+        ```
+
+    ??? variable string "`grafana_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        grafana_role_paths_location: "{{ server_appdata_path }}/{{ grafana_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`grafana_role_plugins`"
@@ -94,6 +110,23 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Comma separated list of plugins
         # Type: string
         grafana_role_plugins: ""
+        ```
+
+    ??? variable string "`grafana_role_admin_username`"
+
+        ```yaml
+        # Login for the administrator created when Grafana first starts. Changing these
+        # later doesn't change the existing account; change the password in Grafana's
+        # profile settings instead.
+        # Type: string
+        grafana_role_admin_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`grafana_role_admin_password`"
+
+        ```yaml
+        # Type: string
+        grafana_role_admin_password: "{{ user.pass }}"
         ```
 
 === "Web"
@@ -266,8 +299,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           PGID: "{{ gid }}"
           TZ: "{{ tz }}"
           GF_SERVER_ROOT_URL: "{{ lookup('role_var', '_web_url', role='grafana') }}"
-          GF_SECURITY_ADMIN_USER: "{{ user.name }}"
-          GF_SECURITY_ADMIN_PASSWORD: "{{ user.pass }}"
+          GF_SECURITY_ADMIN_USER: "{{ lookup('role_var', '_admin_username', role='grafana') | string }}"
+          GF_SECURITY_ADMIN_PASSWORD: "{{ lookup('role_var', '_admin_password', role='grafana') | string }}"
           GF_INSTALL_PLUGINS: "{{ lookup('role_var', '_plugins', role='grafana') }}"
         ```
 
@@ -1080,6 +1113,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         grafana_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`grafana_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        grafana_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`grafana_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        grafana_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`grafana_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        grafana_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`grafana_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        grafana_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`grafana_role_traefik_crowdsec_enabled`"

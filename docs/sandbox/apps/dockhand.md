@@ -133,7 +133,40 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         dockhand_name: dockhand
         ```
 
+=== "Paths"
+
+    ??? variable string "`dockhand_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        dockhand_role_paths_folder: "{{ dockhand_name }}"
+        ```
+
+    ??? variable string "`dockhand_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        dockhand_role_paths_location: "{{ server_appdata_path }}/{{ dockhand_role_paths_folder }}"
+        ```
+
 === "Settings"
+
+    ??? variable string "`dockhand_role_admin_username`"
+
+        ```yaml
+        # Login for the administrator created the first time you run the
+        # `dockhand-oidc` tag, before Dockhand's authentication is on. Changing these
+        # afterwards doesn't change the existing account.
+        # Type: string
+        dockhand_role_admin_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`dockhand_role_admin_password`"
+
+        ```yaml
+        # Type: string
+        dockhand_role_admin_password: "{{ user.pass }}"
+        ```
 
     ??? variable bool "`dockhand_role_postgres_deploy`"
 
@@ -664,7 +697,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         ```yaml
         # Type: list
         dockhand_role_docker_volumes_default:
-          - "{{ dockhand_role_paths_location }}:/app/data"
+          - "{{ lookup('role_var', '_paths_location', role='dockhand') }}:/app/data"
         ```
 
     ??? variable list "`dockhand_role_docker_volumes_custom`"
@@ -1458,6 +1491,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         dockhand_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`dockhand_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        dockhand_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`dockhand_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        dockhand_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`dockhand_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        dockhand_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`dockhand_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        dockhand_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`dockhand_role_traefik_crowdsec_enabled`"

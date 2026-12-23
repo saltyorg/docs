@@ -119,6 +119,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         silo_name: silo
         ```
 
+=== "Paths"
+
+    ??? variable string "`silo_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        silo_role_paths_folder: "{{ silo_name }}"
+        ```
+
+    ??? variable string "`silo_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        silo_role_paths_location: "{{ server_appdata_path }}/{{ silo_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable bool "`silo_role_jf_enabled`"
@@ -1360,6 +1376,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         silo_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`silo_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        silo_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`silo_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        silo_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`silo_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        silo_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`silo_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        silo_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`silo_role_traefik_crowdsec_enabled`"

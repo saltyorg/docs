@@ -85,7 +85,32 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         foundry_name: foundry
         ```
 
+=== "Paths"
+
+    ??? variable string "`foundry_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        foundry_role_paths_folder: "{{ foundry_name }}"
+        ```
+
+    ??? variable string "`foundry_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        foundry_role_paths_location: "{{ server_appdata_path }}/{{ foundry_role_paths_folder }}"
+        ```
+
 === "Settings"
+
+    ??? variable string "`foundry_role_admin_key`"
+
+        ```yaml
+        # Administrator key for Foundry's setup page. Used only when Foundry's
+        # config is first created; changing it later has no effect.
+        # Type: string
+        foundry_role_admin_key: "{{ user.pass }}"
+        ```
 
     ??? variable string "`foundry_role_user`"
 
@@ -275,7 +300,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Type: dict
         foundry_role_docker_envs_default:
           FOUNDRY_HOSTNAME: "{{ foundry_name }}.{{ user.domain }}"
-          FOUNDRY_ADMIN_KEY: "{{ user.pass }}"
+          FOUNDRY_ADMIN_KEY: "{{ lookup('role_var', '_admin_key', role='foundry') | string }}"
           FOUNDRY_GID: "{{ gid }}"
           FOUNDRY_UID: "{{ uid }}"
           CONTAINER_PRESERVE_CONFIG: "true"
@@ -1106,6 +1131,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         foundry_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`foundry_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        foundry_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`foundry_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        foundry_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`foundry_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        foundry_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`foundry_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        foundry_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`foundry_role_traefik_crowdsec_enabled`"

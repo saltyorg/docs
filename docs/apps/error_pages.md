@@ -117,6 +117,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         error_pages_name: error-pages
         ```
 
+=== "Paths"
+
+    ??? variable string "`error_pages_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        error_pages_role_paths_folder: "error-pages"
+        ```
+
+    ??? variable string "`error_pages_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        error_pages_role_paths_location: "{{ server_appdata_path }}/{{ error_pages_role_paths_folder }}"
+        ```
+
 === "Config"
 
     ??? variable string "`error_pages_role_template`"
@@ -192,7 +208,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         ```yaml
         # Type: list
         error_pages_role_docker_volumes_default:
-          - "{{ server_appdata_path }}/error-pages:/opt/html"
+          - "{{ lookup('role_var', '_paths_location', role='error_pages') }}:/opt/html"
         ```
 
     ??? variable list "`error_pages_role_docker_volumes_custom`"

@@ -96,7 +96,30 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         petio_name: petio
         ```
 
+=== "Paths"
+
+    ??? variable string "`petio_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        petio_role_paths_folder: "{{ petio_name }}"
+        ```
+
+    ??? variable string "`petio_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        petio_role_paths_location: "{{ server_appdata_path }}/{{ petio_role_paths_folder }}"
+        ```
+
 === "Settings"
+
+    ??? variable string "`petio_role_mongodb_name`"
+
+        ```yaml
+        # Type: string
+        petio_role_mongodb_name: "{{ petio_name }}-mongo"
+        ```
 
     ??? variable string "`petio_role_mongodb_version`"
 
@@ -354,7 +377,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
 
         ```yaml
         # Type: string
-        petio_role_depends_on: "{{ petio_name }}-mongo"
+        petio_role_depends_on: "{{ lookup('role_var', '_mongodb_name', role='petio') }}"
         ```
 
     ??? variable string "`petio_role_depends_on_delay`"
@@ -1082,6 +1105,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         petio_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`petio_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        petio_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`petio_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        petio_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`petio_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        petio_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`petio_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        petio_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`petio_role_traefik_crowdsec_enabled`"

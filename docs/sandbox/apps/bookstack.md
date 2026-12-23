@@ -95,6 +95,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         bookstack_name: bookstack
         ```
 
+=== "Paths"
+
+    ??? variable string "`bookstack_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        bookstack_role_paths_folder: "{{ bookstack_name }}"
+        ```
+
+    ??? variable string "`bookstack_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        bookstack_role_paths_location: "{{ server_appdata_path }}/{{ bookstack_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`bookstack_role_web_subdomain`"
@@ -1079,6 +1095,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         bookstack_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`bookstack_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        bookstack_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`bookstack_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        bookstack_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`bookstack_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        bookstack_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`bookstack_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        bookstack_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`bookstack_role_traefik_crowdsec_enabled`"

@@ -89,6 +89,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         tauticord_name: tauticord
         ```
 
+=== "Paths"
+
+    ??? variable string "`tauticord_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        tauticord_role_paths_folder: "{{ tauticord_name }}"
+        ```
+
+    ??? variable string "`tauticord_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        tauticord_role_paths_location: "{{ server_appdata_path }}/{{ tauticord_role_paths_folder }}"
+        ```
+
 === "Docker"
 
     <h5>Container</h5>

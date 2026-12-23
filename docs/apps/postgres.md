@@ -108,6 +108,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             postgres_instances: ["postgres", "postgres2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`postgres_role_paths_folder`{ .sb-show-on-unchecked }`postgres_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        postgres_role_paths_folder: "{{ postgres_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        postgres_role_paths_folder: "{{ postgres_name }}"
+        ```
+
+    ??? variable string "`postgres_role_paths_location`{ .sb-show-on-unchecked }`postgres2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        postgres_role_paths_location: "{{ server_appdata_path }}/{{ postgres_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        postgres2_paths_location: "{{ server_appdata_path }}/{{ postgres_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`postgres_role_docker_env_password`{ .sb-show-on-unchecked }`postgres2_docker_env_password`{ .sb-show-on-checked }"

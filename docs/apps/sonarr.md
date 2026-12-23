@@ -575,6 +575,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             sonarr_instances: ["sonarr", "sonarr2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`sonarr_role_paths_folder`{ .sb-show-on-unchecked }`sonarr_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        sonarr_role_paths_folder: "{{ sonarr_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        sonarr_role_paths_folder: "{{ sonarr_name }}"
+        ```
+
+    ??? variable string "`sonarr_role_paths_location`{ .sb-show-on-unchecked }`sonarr2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        sonarr_role_paths_location: "{{ server_appdata_path }}/{{ sonarr_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        sonarr2_paths_location: "{{ server_appdata_path }}/{{ sonarr_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable bool "`sonarr_role_external_auth`{ .sb-show-on-unchecked }`sonarr2_external_auth`{ .sb-show-on-checked }"
@@ -2385,6 +2413,54 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for containers
         # Type: bool (true/false)
         sonarr2_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`sonarr_role_traefik_basicauth_api_enabled`{ .sb-show-on-unchecked }`sonarr2_traefik_basicauth_api_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        sonarr_role_traefik_basicauth_api_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        sonarr2_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`sonarr_role_traefik_basicauth_enabled`{ .sb-show-on-unchecked }`sonarr2_traefik_basicauth_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        sonarr_role_traefik_basicauth_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        sonarr2_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`sonarr_role_traefik_basicauth_password`{ .sb-show-on-unchecked }`sonarr2_traefik_basicauth_password`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        sonarr_role_traefik_basicauth_password:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        sonarr2_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`sonarr_role_traefik_basicauth_username`{ .sb-show-on-unchecked }`sonarr2_traefik_basicauth_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        sonarr_role_traefik_basicauth_username:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        sonarr2_traefik_basicauth_username:
         ```
 
     ??? variable bool "`sonarr_role_traefik_crowdsec_enabled`{ .sb-show-on-unchecked }`sonarr2_traefik_crowdsec_enabled`{ .sb-show-on-checked }"

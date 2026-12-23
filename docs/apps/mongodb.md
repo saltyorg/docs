@@ -114,6 +114,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             mongodb_instances: ["mongodb", "mongodb2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`mongodb_role_paths_folder`{ .sb-show-on-unchecked }`mongodb_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        mongodb_role_paths_folder: "{{ mongodb_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        mongodb_role_paths_folder: "{{ mongodb_name }}"
+        ```
+
+    ??? variable string "`mongodb_role_paths_location`{ .sb-show-on-unchecked }`mongodb2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        mongodb_role_paths_location: "{{ server_appdata_path }}/{{ mongodb_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        mongodb2_paths_location: "{{ server_appdata_path }}/{{ mongodb_role_paths_folder }}"
+        ```
+
 === "Docker"
 
     <h5>Container</h5>

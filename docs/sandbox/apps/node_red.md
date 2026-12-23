@@ -112,6 +112,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             node_red_instances: ["node_red", "node_red2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`node_red_role_paths_folder`{ .sb-show-on-unchecked }`node_red_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        node_red_role_paths_folder: "{{ node_red_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        node_red_role_paths_folder: "{{ node_red_name }}"
+        ```
+
+    ??? variable string "`node_red_role_paths_location`{ .sb-show-on-unchecked }`node_red2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        node_red_role_paths_location: "{{ server_appdata_path }}/{{ node_red_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        node_red2_paths_location: "{{ server_appdata_path }}/{{ node_red_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`node_red_role_web_subdomain`{ .sb-show-on-unchecked }`node_red2_web_subdomain`{ .sb-show-on-checked }"
@@ -1766,6 +1794,54 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for containers
         # Type: bool (true/false)
         node_red2_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`node_red_role_traefik_basicauth_api_enabled`{ .sb-show-on-unchecked }`node_red2_traefik_basicauth_api_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        node_red_role_traefik_basicauth_api_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        node_red2_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`node_red_role_traefik_basicauth_enabled`{ .sb-show-on-unchecked }`node_red2_traefik_basicauth_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        node_red_role_traefik_basicauth_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        node_red2_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`node_red_role_traefik_basicauth_password`{ .sb-show-on-unchecked }`node_red2_traefik_basicauth_password`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        node_red_role_traefik_basicauth_password:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        node_red2_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`node_red_role_traefik_basicauth_username`{ .sb-show-on-unchecked }`node_red2_traefik_basicauth_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        node_red_role_traefik_basicauth_username:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        node_red2_traefik_basicauth_username:
         ```
 
     ??? variable bool "`node_red_role_traefik_crowdsec_enabled`{ .sb-show-on-unchecked }`node_red2_traefik_crowdsec_enabled`{ .sb-show-on-checked }"

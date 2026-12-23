@@ -86,6 +86,40 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         koel_name: koel
         ```
 
+=== "Paths"
+
+    ??? variable string "`koel_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        koel_role_paths_folder: "{{ koel_name }}"
+        ```
+
+    ??? variable string "`koel_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        koel_role_paths_location: "{{ server_appdata_path }}/{{ koel_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`koel_role_admin_email`"
+
+        ```yaml
+        # Email and password for the administrator set up when Koel is first
+        # installed. Changing these later doesn't change the existing account.
+        # Type: string
+        koel_role_admin_email: "{{ user.email }}"
+        ```
+
+    ??? variable string "`koel_role_admin_password`"
+
+        ```yaml
+        # Type: string
+        koel_role_admin_password: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`koel_role_web_subdomain`"
@@ -1072,6 +1106,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         koel_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`koel_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        koel_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`koel_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        koel_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`koel_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        koel_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`koel_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        koel_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`koel_role_traefik_crowdsec_enabled`"

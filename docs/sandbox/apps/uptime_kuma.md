@@ -89,6 +89,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         uptime_kuma_name: uptime
         ```
 
+=== "Paths"
+
+    ??? variable string "`uptime_kuma_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        uptime_kuma_role_paths_folder: "{{ uptime_kuma_name }}"
+        ```
+
+    ??? variable string "`uptime_kuma_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        uptime_kuma_role_paths_location: "{{ server_appdata_path }}/{{ uptime_kuma_role_paths_folder }}"
+        ```
+
 === "Docker Socket Proxy"
 
     ??? variable dict "`uptime_kuma_role_docker_socket_proxy_envs`"
@@ -1077,6 +1093,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         uptime_kuma_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`uptime_kuma_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        uptime_kuma_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`uptime_kuma_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        uptime_kuma_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`uptime_kuma_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        uptime_kuma_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`uptime_kuma_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        uptime_kuma_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`uptime_kuma_role_traefik_crowdsec_enabled`"

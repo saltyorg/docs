@@ -113,6 +113,62 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             transmission_instances: ["transmission", "transmission2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`transmission_role_paths_folder`{ .sb-show-on-unchecked }`transmission_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        transmission_role_paths_folder: "{{ transmission_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        transmission_role_paths_folder: "{{ transmission_name }}"
+        ```
+
+    ??? variable string "`transmission_role_paths_location`{ .sb-show-on-unchecked }`transmission2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        transmission_role_paths_location: "{{ server_appdata_path }}/{{ transmission_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        transmission2_paths_location: "{{ server_appdata_path }}/{{ transmission_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`transmission_role_web_username`{ .sb-show-on-unchecked }`transmission2_web_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Web UI login for Transmission.
+        # Type: string
+        transmission_role_web_username: "{{ user.name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Web UI login for Transmission.
+        # Type: string
+        transmission2_web_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`transmission_role_web_password`{ .sb-show-on-unchecked }`transmission2_web_password`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        transmission_role_web_password: "{{ user.pass }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        transmission2_web_password: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`transmission_role_web_subdomain`{ .sb-show-on-unchecked }`transmission2_web_subdomain`{ .sb-show-on-checked }"
@@ -450,8 +506,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           PGID: "{{ gid }}"
           TZ: "{{ tz }}"
           UMASK: "002"
-          USER: "{{ user.name }}"
-          PASS: "{{ user.pass }}"
+          USER: "{{ lookup('role_var', '_web_username', role='transmission') | string }}"
+          PASS: "{{ lookup('role_var', '_web_password', role='transmission') | string }}"
           PEERPORT: "{{ transmission_port_assignment.ports.peer | string }}"
         ```
 
@@ -462,8 +518,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           PGID: "{{ gid }}"
           TZ: "{{ tz }}"
           UMASK: "002"
-          USER: "{{ user.name }}"
-          PASS: "{{ user.pass }}"
+          USER: "{{ lookup('role_var', '_web_username', role='transmission') | string }}"
+          PASS: "{{ lookup('role_var', '_web_password', role='transmission') | string }}"
           PEERPORT: "{{ transmission_port_assignment.ports.peer | string }}"
         ```
 
@@ -1833,6 +1889,54 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for containers
         # Type: bool (true/false)
         transmission2_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`transmission_role_traefik_basicauth_api_enabled`{ .sb-show-on-unchecked }`transmission2_traefik_basicauth_api_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        transmission_role_traefik_basicauth_api_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        transmission2_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`transmission_role_traefik_basicauth_enabled`{ .sb-show-on-unchecked }`transmission2_traefik_basicauth_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        transmission_role_traefik_basicauth_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        transmission2_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`transmission_role_traefik_basicauth_password`{ .sb-show-on-unchecked }`transmission2_traefik_basicauth_password`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        transmission_role_traefik_basicauth_password:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        transmission2_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`transmission_role_traefik_basicauth_username`{ .sb-show-on-unchecked }`transmission2_traefik_basicauth_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        transmission_role_traefik_basicauth_username:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        transmission2_traefik_basicauth_username:
         ```
 
     ??? variable bool "`transmission_role_traefik_crowdsec_enabled`{ .sb-show-on-unchecked }`transmission2_traefik_crowdsec_enabled`{ .sb-show-on-checked }"

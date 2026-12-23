@@ -1070,6 +1070,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         fireflyiii_importer_role_traefik_autodetect_enabled: false
         ```
 
+    ??? variable bool "`fireflyiii_importer_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        fireflyiii_importer_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`fireflyiii_importer_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        fireflyiii_importer_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`fireflyiii_importer_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        fireflyiii_importer_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`fireflyiii_importer_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        fireflyiii_importer_role_traefik_basicauth_username:
+        ```
+
     ??? variable bool "`fireflyiii_importer_role_traefik_crowdsec_enabled`"
 
         ```yaml

@@ -242,6 +242,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         organizr_name: organizr
         ```
 
+=== "Paths"
+
+    ??? variable string "`organizr_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        organizr_role_paths_folder: "{{ organizr_name }}"
+        ```
+
+    ??? variable string "`organizr_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        organizr_role_paths_location: "{{ server_appdata_path }}/{{ organizr_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`organizr_branch`"
@@ -1230,6 +1246,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         organizr_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`organizr_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        organizr_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`organizr_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        organizr_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`organizr_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        organizr_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`organizr_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        organizr_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`organizr_role_traefik_crowdsec_enabled`"

@@ -100,6 +100,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         tracearr_name: tracearr
         ```
 
+=== "Paths"
+
+    ??? variable string "`tracearr_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        tracearr_role_paths_folder: "{{ tracearr_name }}"
+        ```
+
+    ??? variable string "`tracearr_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        tracearr_role_paths_location: "{{ server_appdata_path }}/{{ tracearr_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`tracearr_role_jwt_secret`"
@@ -1322,6 +1338,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         tracearr_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`tracearr_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        tracearr_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`tracearr_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        tracearr_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`tracearr_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        tracearr_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`tracearr_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        tracearr_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`tracearr_role_traefik_crowdsec_enabled`"

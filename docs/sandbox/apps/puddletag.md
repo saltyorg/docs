@@ -93,6 +93,39 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         puddletag_name: puddletag
         ```
 
+=== "Paths"
+
+    ??? variable string "`puddletag_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        puddletag_role_paths_folder: "{{ puddletag_name }}"
+        ```
+
+    ??? variable string "`puddletag_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        puddletag_role_paths_location: "{{ server_appdata_path }}/{{ puddletag_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`puddletag_role_web_username`"
+
+        ```yaml
+        # Login for puddletag's web desktop.
+        # Type: string
+        puddletag_role_web_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`puddletag_role_web_password`"
+
+        ```yaml
+        # Type: string
+        puddletag_role_web_password: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`puddletag_role_web_subdomain`"
@@ -263,8 +296,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           PGID: "{{ gid }}"
           TZ: "{{ tz }}"
           APPNAME: "{{ puddletag_name }}"
-          GUAC_USER: "{{ user.name }}"
-          GUAC_PASS: "{{ user.pass | hash('md5') }}"
+          GUAC_USER: "{{ lookup('role_var', '_web_username', role='puddletag') | string }}"
+          GUAC_PASS: "{{ lookup('role_var', '_web_password', role='puddletag') | string | hash('md5') }}"
         ```
 
     ??? variable dict "`puddletag_role_docker_envs_custom`"
@@ -1074,6 +1107,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         puddletag_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`puddletag_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        puddletag_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`puddletag_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        puddletag_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`puddletag_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        puddletag_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`puddletag_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        puddletag_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`puddletag_role_traefik_crowdsec_enabled`"

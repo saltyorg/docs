@@ -91,6 +91,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         notifiarr_name: notifiarr
         ```
 
+=== "Paths"
+
+    ??? variable string "`notifiarr_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        notifiarr_role_paths_folder: "{{ notifiarr_name }}"
+        ```
+
+    ??? variable string "`notifiarr_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        notifiarr_role_paths_location: "{{ server_appdata_path }}/{{ notifiarr_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable bool "`notifiarr_role_privileged`"
@@ -1099,6 +1115,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         notifiarr_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`notifiarr_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        notifiarr_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`notifiarr_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        notifiarr_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`notifiarr_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        notifiarr_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`notifiarr_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        notifiarr_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`notifiarr_role_traefik_crowdsec_enabled`"

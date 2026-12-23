@@ -103,6 +103,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         traefik_name: traefik
         ```
 
+=== "Paths"
+
+    ??? variable string "`traefik_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        traefik_role_paths_folder: "{{ traefik_name }}"
+        ```
+
+    ??? variable string "`traefik_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        traefik_role_paths_location: "{{ server_appdata_path }}/{{ traefik_role_paths_folder }}"
+        ```
+
 === "Config"
 
     ??? variable string "`traefik_trusted_ips`"
@@ -334,6 +350,24 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         traefik_encoded_allow_hash: true
         ```
 
+    ??? variable string "`traefik_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Login for Traefik's metrics page. Prometheus copies it into
+        # /opt/prometheus/prometheus.yml when that file is first created, so if you
+        # change it later, change the login there to match. Other apps have their own
+        # <app>_role_traefik_basicauth_* settings.
+        # Type: string
+        traefik_role_traefik_basicauth_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`traefik_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        traefik_role_traefik_basicauth_password: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`traefik_role_web_subdomain`"
@@ -497,7 +531,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
 
         ```yaml
         # Type: string
-        traefik_role_docker_image_tag: "v3.7"
+        traefik_role_docker_image_tag: "v3.8"
         ```
 
     ??? variable string "`traefik_role_docker_image`"
@@ -781,7 +815,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Type: list
         traefik_role_docker_commands_crowdsec:
           - "--experimental.plugins.bouncer.modulename=github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin"
-          - "--experimental.plugins.bouncer.version=v1.8.2"
+          - "--experimental.plugins.bouncer.version=v1.8.5"
         ```
 
     ??? variable list "`traefik_role_docker_commands_custom`"
@@ -855,7 +889,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           traefik.http.routers.traefik.middlewares: "{{ traefik_default_middleware }}"
           traefik.http.routers.traefik.priority: "20"
           traefik.http.routers.traefik.service: "api@internal"
-          traefik.http.middlewares.traefik-auth.basicauth.usersfile: "/etc/traefik/auth"
+          traefik.http.middlewares.traefik-auth.basicauth.users: "{{ traefik_basicauth_users }}"
           traefik.http.middlewares.gzip.compress: "true"
           traefik.http.middlewares.gzip.compress.excludedcontenttypes: "text/event-stream"
           traefik.http.middlewares.autodetect.contenttype: "true"
@@ -1739,6 +1773,20 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         traefik_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`traefik_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        traefik_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`traefik_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        traefik_role_traefik_basicauth_enabled:
         ```
 
     ??? variable string "`traefik_role_traefik_certresolver`"

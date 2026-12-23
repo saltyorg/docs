@@ -121,6 +121,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             mariadb_instances: ["mariadb", "mariadb2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`mariadb_role_paths_folder`{ .sb-show-on-unchecked }`mariadb_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        mariadb_role_paths_folder: "{{ mariadb_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        mariadb_role_paths_folder: "{{ mariadb_name }}"
+        ```
+
+    ??? variable string "`mariadb_role_paths_location`{ .sb-show-on-unchecked }`mariadb2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        mariadb_role_paths_location: "{{ server_appdata_path }}/{{ mariadb_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        mariadb2_paths_location: "{{ server_appdata_path }}/{{ mariadb_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`mariadb_role_docker_env_password`{ .sb-show-on-unchecked }`mariadb2_docker_env_password`{ .sb-show-on-checked }"

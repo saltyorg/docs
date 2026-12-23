@@ -94,6 +94,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         homarr_name: homarr
         ```
 
+=== "Paths"
+
+    ??? variable string "`homarr_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        homarr_role_paths_folder: "{{ homarr_name }}"
+        ```
+
+    ??? variable string "`homarr_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        homarr_role_paths_location: "{{ server_appdata_path }}/{{ homarr_role_paths_folder }}"
+        ```
+
 === "Docker Socket Proxy"
 
     ??? variable dict "`homarr_role_docker_socket_proxy_envs`"
@@ -1086,6 +1102,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         homarr_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`homarr_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        homarr_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`homarr_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        homarr_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`homarr_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        homarr_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`homarr_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        homarr_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`homarr_role_traefik_crowdsec_enabled`"

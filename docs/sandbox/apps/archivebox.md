@@ -115,6 +115,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         archivebox_name: archivebox
         ```
 
+=== "Paths"
+
+    ??? variable string "`archivebox_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        archivebox_role_paths_folder: "{{ archivebox_name }}"
+        ```
+
+    ??? variable string "`archivebox_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        archivebox_role_paths_location: "{{ server_appdata_path }}/{{ archivebox_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`archivebox_role_web_subdomain`"
@@ -1093,6 +1109,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         archivebox_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`archivebox_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        archivebox_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`archivebox_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        archivebox_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`archivebox_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        archivebox_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`archivebox_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        archivebox_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`archivebox_role_traefik_crowdsec_enabled`"

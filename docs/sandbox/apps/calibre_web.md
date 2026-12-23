@@ -169,6 +169,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         calibre_web_name: calibre-web
         ```
 
+=== "Paths"
+
+    ??? variable string "`calibre_web_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        calibre_web_role_paths_folder: "{{ calibre_web_name }}"
+        ```
+
+    ??? variable string "`calibre_web_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        calibre_web_role_paths_location: "{{ server_appdata_path }}/{{ calibre_web_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`calibre_web_role_web_subdomain`"
@@ -1190,6 +1206,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         calibre_web_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`calibre_web_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        calibre_web_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`calibre_web_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        calibre_web_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`calibre_web_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        calibre_web_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`calibre_web_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        calibre_web_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`calibre_web_role_traefik_crowdsec_enabled`"

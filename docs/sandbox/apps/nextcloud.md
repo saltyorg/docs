@@ -86,7 +86,39 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         nextcloud_name: nextcloud
         ```
 
+=== "Paths"
+
+    ??? variable string "`nextcloud_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        nextcloud_role_paths_folder: "{{ nextcloud_name }}"
+        ```
+
+    ??? variable string "`nextcloud_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        nextcloud_role_paths_location: "{{ server_appdata_path }}/{{ nextcloud_role_paths_folder }}"
+        ```
+
 === "Settings"
+
+    ??? variable string "`nextcloud_role_admin_username`"
+
+        ```yaml
+        # Login for the administrator created when Nextcloud is first installed.
+        # Changing these later doesn't change the existing account.
+        # Type: string
+        nextcloud_role_admin_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`nextcloud_role_admin_password`"
+
+        ```yaml
+        # Type: string
+        nextcloud_role_admin_password: "{{ user.pass }}"
+        ```
 
     ??? variable string "`nextcloud_role_data_directory`"
 
@@ -276,8 +308,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Type: dict
         nextcloud_role_docker_envs_default:
           TZ: "{{ tz }}"
-          NEXTCLOUD_ADMIN_USER: "{{ user.name }}"
-          NEXTCLOUD_ADMIN_PASSWORD: "{{ user.pass }}"
+          NEXTCLOUD_ADMIN_USER: "{{ lookup('role_var', '_admin_username', role='nextcloud') | string }}"
+          NEXTCLOUD_ADMIN_PASSWORD: "{{ lookup('role_var', '_admin_password', role='nextcloud') | string }}"
           NEXTCLOUD_TRUSTED_DOMAINS: "{{ lookup('role_web', role='nextcloud') }}"
           NEXTCLOUD_DATA_DIR: "{{ lookup('role_var', '_data_directory', role='nextcloud') }}"
           MYSQL_DATABASE: "nextcloud"
@@ -1111,6 +1143,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         nextcloud_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`nextcloud_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        nextcloud_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`nextcloud_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        nextcloud_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`nextcloud_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        nextcloud_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`nextcloud_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        nextcloud_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`nextcloud_role_traefik_crowdsec_enabled`"

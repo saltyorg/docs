@@ -89,6 +89,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         minecraft_bedrock_name: minecraft-bedrock
         ```
 
+=== "Paths"
+
+    ??? variable string "`minecraft_bedrock_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        minecraft_bedrock_role_paths_folder: "{{ minecraft_bedrock_name }}"
+        ```
+
+    ??? variable string "`minecraft_bedrock_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        minecraft_bedrock_role_paths_location: "{{ server_appdata_path }}/{{ minecraft_bedrock_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`minecraft_bedrock_role_version`"

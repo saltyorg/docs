@@ -270,6 +270,64 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             autoscan_instances: ["autoscan", "autoscan2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`autoscan_role_paths_folder`{ .sb-show-on-unchecked }`autoscan_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        autoscan_role_paths_folder: "{{ autoscan_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        autoscan_role_paths_folder: "{{ autoscan_name }}"
+        ```
+
+    ??? variable string "`autoscan_role_paths_location`{ .sb-show-on-unchecked }`autoscan2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        autoscan_role_paths_location: "{{ server_appdata_path }}/{{ autoscan_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        autoscan2_paths_location: "{{ server_appdata_path }}/{{ autoscan_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`autoscan_role_web_username`{ .sb-show-on-unchecked }`autoscan2_web_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Login that protects Autoscan's webhooks. Written to Autoscan's config only
+        # when it is first created; changing these later has no effect.
+        # Type: string
+        autoscan_role_web_username: "{{ user.name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Login that protects Autoscan's webhooks. Written to Autoscan's config only
+        # when it is first created; changing these later has no effect.
+        # Type: string
+        autoscan2_web_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`autoscan_role_web_password`{ .sb-show-on-unchecked }`autoscan2_web_password`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        autoscan_role_web_password: "{{ user.pass }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        autoscan2_web_password: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`autoscan_role_web_subdomain`{ .sb-show-on-unchecked }`autoscan2_web_subdomain`{ .sb-show-on-checked }"
@@ -1984,6 +2042,54 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for containers
         # Type: bool (true/false)
         autoscan2_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`autoscan_role_traefik_basicauth_api_enabled`{ .sb-show-on-unchecked }`autoscan2_traefik_basicauth_api_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        autoscan_role_traefik_basicauth_api_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        autoscan2_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`autoscan_role_traefik_basicauth_enabled`{ .sb-show-on-unchecked }`autoscan2_traefik_basicauth_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        autoscan_role_traefik_basicauth_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        autoscan2_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`autoscan_role_traefik_basicauth_password`{ .sb-show-on-unchecked }`autoscan2_traefik_basicauth_password`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        autoscan_role_traefik_basicauth_password:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        autoscan2_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`autoscan_role_traefik_basicauth_username`{ .sb-show-on-unchecked }`autoscan2_traefik_basicauth_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        autoscan_role_traefik_basicauth_username:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        autoscan2_traefik_basicauth_username:
         ```
 
     ??? variable bool "`autoscan_role_traefik_crowdsec_enabled`{ .sb-show-on-unchecked }`autoscan2_traefik_crowdsec_enabled`{ .sb-show-on-checked }"

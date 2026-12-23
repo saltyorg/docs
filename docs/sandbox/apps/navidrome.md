@@ -98,6 +98,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         navidrome_name: navidrome
         ```
 
+=== "Paths"
+
+    ??? variable string "`navidrome_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        navidrome_role_paths_folder: "{{ navidrome_name }}"
+        ```
+
+    ??? variable string "`navidrome_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        navidrome_role_paths_location: "{{ server_appdata_path }}/{{ navidrome_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`navidrome_role_web_subdomain`"
@@ -1067,6 +1083,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         navidrome_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`navidrome_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        navidrome_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`navidrome_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        navidrome_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`navidrome_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        navidrome_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`navidrome_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        navidrome_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`navidrome_role_traefik_crowdsec_enabled`"

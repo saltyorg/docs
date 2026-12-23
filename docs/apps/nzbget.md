@@ -116,6 +116,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         nzbget_name: nzbget
         ```
 
+=== "Paths"
+
+    ??? variable string "`nzbget_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        nzbget_role_paths_folder: "{{ nzbget_name }}"
+        ```
+
+    ??? variable string "`nzbget_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        nzbget_role_paths_location: "{{ server_appdata_path }}/{{ nzbget_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`nzbget_role_web_subdomain`"
@@ -146,11 +162,29 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         nzbget_role_web_url: "{{ lookup('role_web', role='nzbget', scheme='https') }}"
         ```
 
+    ??? variable string "`nzbget_role_web_username`"
+
+        ```yaml
+        # Login written to NZBGet's config when it is first installed. Cloudplow copies
+        # them into its config each time it is installed, and nzbthrottle when its
+        # config is first created, so if you change them later, change the login in
+        # NZBGet's settings to match.
+        # Type: string
+        nzbget_role_web_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`nzbget_role_web_password`"
+
+        ```yaml
+        # Type: string
+        nzbget_role_web_password: "{{ user.pass }}"
+        ```
+
     ??? variable string "`nzbget_role_web_login`"
 
         ```yaml
         # Type: string
-        nzbget_role_web_login: "{{ user.name }}:{{ user.pass }}"
+        nzbget_role_web_login: "{{ lookup('role_var', '_web_username', role='nzbget') }}:{{ lookup('role_var', '_web_password', role='nzbget') }}"
         ```
 
     ??? variable string "`nzbget_role_web_url_with_login`"
@@ -274,8 +308,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Type: list
         nzbget_role_config_new_installs_settings_default:
           # Authentication
-          - { regexp: '^ControlUsername\s?=.*', line: "ControlUsername={{ user.name }}" }
-          - { regexp: '^ControlPassword\s?=.*', line: "ControlPassword={{ user.pass }}" }
+          - { regexp: '^ControlUsername\s?=.*', line: "ControlUsername={{ lookup('role_var', '_web_username', role='nzbget') }}" }
+          - { regexp: '^ControlPassword\s?=.*', line: "ControlPassword={{ lookup('role_var', '_web_password', role='nzbget') }}" }
           - { regexp: '^FormAuth\s?=.*', line: 'FormAuth=yes' }
           # Paths
           - { regexp: '^MainDir\s?=.*', line: 'MainDir=/mnt/unionfs/downloads/nzbs/{{ nzbget_name }}' }
@@ -1358,6 +1392,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         nzbget_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`nzbget_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        nzbget_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`nzbget_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        nzbget_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`nzbget_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        nzbget_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`nzbget_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        nzbget_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`nzbget_role_traefik_crowdsec_enabled`"

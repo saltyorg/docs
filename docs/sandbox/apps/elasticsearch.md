@@ -85,6 +85,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         elasticsearch_name: elasticsearch
         ```
 
+=== "Paths"
+
+    ??? variable string "`elasticsearch_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        elasticsearch_role_paths_folder: "{{ elasticsearch_name }}"
+        ```
+
+    ??? variable string "`elasticsearch_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        elasticsearch_role_paths_location: "{{ server_appdata_path }}/{{ elasticsearch_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`elasticsearch_role_docker_env_password`"

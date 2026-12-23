@@ -94,6 +94,24 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         pgadmin_name: pgadmin
         ```
 
+=== "Settings"
+
+    ??? variable string "`pgadmin_role_admin_email`"
+
+        ```yaml
+        # Email and password for the account created when pgAdmin first starts.
+        # Changing these later doesn't change the existing account.
+        # Type: string
+        pgadmin_role_admin_email: "{{ user.email }}"
+        ```
+
+    ??? variable string "`pgadmin_role_admin_password`"
+
+        ```yaml
+        # Type: string
+        pgadmin_role_admin_password: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`pgadmin_role_web_subdomain`"
@@ -260,8 +278,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         ```yaml
         # Type: dict
         pgadmin_role_docker_envs_default:
-          PGADMIN_DEFAULT_EMAIL: "{{ user.email }}"
-          PGADMIN_DEFAULT_PASSWORD: "{{ user.pass }}"
+          PGADMIN_DEFAULT_EMAIL: "{{ lookup('role_var', '_admin_email', role='pgadmin') | string }}"
+          PGADMIN_DEFAULT_PASSWORD: "{{ lookup('role_var', '_admin_password', role='pgadmin') | string }}"
         ```
 
     ??? variable dict "`pgadmin_role_docker_envs_custom`"
@@ -1031,6 +1049,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         pgadmin_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`pgadmin_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        pgadmin_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`pgadmin_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        pgadmin_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`pgadmin_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        pgadmin_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`pgadmin_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        pgadmin_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`pgadmin_role_traefik_crowdsec_enabled`"

@@ -89,6 +89,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         openobserve_name: openobserve
         ```
 
+=== "Paths"
+
+    ??? variable string "`openobserve_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        openobserve_role_paths_folder: "{{ openobserve_name }}"
+        ```
+
+    ??? variable string "`openobserve_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        openobserve_role_paths_location: "{{ server_appdata_path }}/{{ openobserve_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`openobserve_role_root_user_email`"
@@ -1086,6 +1102,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         openobserve_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`openobserve_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        openobserve_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`openobserve_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        openobserve_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`openobserve_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        openobserve_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`openobserve_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        openobserve_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`openobserve_role_traefik_crowdsec_enabled`"

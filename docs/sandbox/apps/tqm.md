@@ -132,6 +132,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         tqm_name: tqm
         ```
 
+=== "Paths"
+
+    ??? variable string "`tqm_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        tqm_role_paths_folder: "{{ tqm_name }}"
+        ```
+
+    ??? variable string "`tqm_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        tqm_role_paths_location: "{{ server_appdata_path }}/{{ tqm_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`tqm_role_download_client`"

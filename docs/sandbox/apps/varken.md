@@ -110,10 +110,31 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
 1.  !!! example "Example override"
 
         ```yaml
-        varken_role_ombi_db: "custom_value"
+        varken_name: "custom_value"
         ```
 
 === "General"
+
+    ??? variable string "`varken_name`"
+
+        ```yaml
+        # Type: string
+        varken_name: varken
+        ```
+
+    ??? variable string "`varken_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        varken_role_paths_folder: "{{ varken_name }}"
+        ```
+
+    ??? variable string "`varken_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        varken_role_paths_location: "{{ server_appdata_path }}/{{ varken_role_paths_folder }}"
+        ```
 
     ??? variable string "`varken_role_ombi_db`"
 

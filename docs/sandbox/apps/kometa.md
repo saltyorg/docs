@@ -122,6 +122,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             kometa_instances: ["kometa", "kometa2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`kometa_role_paths_folder`{ .sb-show-on-unchecked }`kometa_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        kometa_role_paths_folder: "{{ kometa_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        kometa_role_paths_folder: "{{ kometa_name }}"
+        ```
+
+    ??? variable string "`kometa_role_paths_location`{ .sb-show-on-unchecked }`kometa2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        kometa_role_paths_location: "{{ server_appdata_path }}/{{ kometa_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        kometa2_paths_location: "{{ server_appdata_path }}/{{ kometa_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`kometa_role_time`{ .sb-show-on-unchecked }`kometa2_time`{ .sb-show-on-checked }"

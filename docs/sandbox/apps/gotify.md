@@ -93,6 +93,40 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         gotify_name: gotify
         ```
 
+=== "Paths"
+
+    ??? variable string "`gotify_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        gotify_role_paths_folder: "{{ gotify_name }}"
+        ```
+
+    ??? variable string "`gotify_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        gotify_role_paths_location: "{{ server_appdata_path }}/{{ gotify_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`gotify_role_admin_username`"
+
+        ```yaml
+        # Login for the user Gotify creates on its first start. Changing these later
+        # doesn't change the existing account.
+        # Type: string
+        gotify_role_admin_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`gotify_role_admin_password`"
+
+        ```yaml
+        # Type: string
+        gotify_role_admin_password: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`gotify_role_web_subdomain`"
@@ -262,8 +296,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           PUID: "{{ uid }}"
           PGID: "{{ gid }}"
           TZ: "{{ tz }}"
-          GOTIFY_DEFAULTUSER_NAME: "{{ user.name }}"
-          GOTIFY_DEFAULTUSER_PASS: "{{ user.pass }}"
+          GOTIFY_DEFAULTUSER_NAME: "{{ lookup('role_var', '_admin_username', role='gotify') | string }}"
+          GOTIFY_DEFAULTUSER_PASS: "{{ lookup('role_var', '_admin_password', role='gotify') | string }}"
         ```
 
     ??? variable dict "`gotify_role_docker_envs_custom`"
@@ -1073,6 +1107,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         gotify_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`gotify_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        gotify_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`gotify_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        gotify_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`gotify_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        gotify_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`gotify_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        gotify_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`gotify_role_traefik_crowdsec_enabled`"

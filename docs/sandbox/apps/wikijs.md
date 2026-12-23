@@ -89,6 +89,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         wikijs_name: wikijs
         ```
 
+=== "Paths"
+
+    ??? variable string "`wikijs_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        wikijs_role_paths_folder: "{{ wikijs_name }}"
+        ```
+
+    ??? variable string "`wikijs_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        wikijs_role_paths_location: "{{ server_appdata_path }}/{{ wikijs_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable bool "`wikijs_role_postgres_deploy`"
@@ -1147,6 +1163,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         wikijs_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`wikijs_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        wikijs_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`wikijs_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        wikijs_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`wikijs_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        wikijs_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`wikijs_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        wikijs_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`wikijs_role_traefik_crowdsec_enabled`"

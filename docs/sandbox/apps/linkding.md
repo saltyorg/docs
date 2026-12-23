@@ -93,6 +93,40 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         linkding_name: linkding
         ```
 
+=== "Paths"
+
+    ??? variable string "`linkding_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        linkding_role_paths_folder: "{{ linkding_name }}"
+        ```
+
+    ??? variable string "`linkding_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        linkding_role_paths_location: "{{ server_appdata_path }}/{{ linkding_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`linkding_role_admin_username`"
+
+        ```yaml
+        # linkding creates this superuser when no user with this name exists.
+        # Changing the password later doesn't change an existing account.
+        # Type: string
+        linkding_role_admin_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`linkding_role_admin_password`"
+
+        ```yaml
+        # Type: string
+        linkding_role_admin_password: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`linkding_role_web_subdomain`"
@@ -270,8 +304,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           LD_CONTAINER_NAME: "{{ linkding_name }}"
           LD_HOST_PORT: "9090"
           LD_HOST_DATA_DIR: "./data"
-          LD_SUPERUSER_NAME: "{{ user.name }}"
-          LD_SUPERUSER_PASSWORD: "{{ user.pass }}"
+          LD_SUPERUSER_NAME: "{{ lookup('role_var', '_admin_username', role='linkding') | string }}"
+          LD_SUPERUSER_PASSWORD: "{{ lookup('role_var', '_admin_password', role='linkding') | string }}"
           LD_DISABLE_BACKGROUND_TASKS: "false"
           LD_DISABLE_URL_VALIDATION: "false"
           LD_ENABLE_AUTH_PROXY: "false"
@@ -1078,6 +1112,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         linkding_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`linkding_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        linkding_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`linkding_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        linkding_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`linkding_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        linkding_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`linkding_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        linkding_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`linkding_role_traefik_crowdsec_enabled`"

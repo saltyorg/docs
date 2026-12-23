@@ -87,6 +87,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         lazylibrarian_name: lazylibrarian
         ```
 
+=== "Paths"
+
+    ??? variable string "`lazylibrarian_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        lazylibrarian_role_paths_folder: "{{ lazylibrarian_name }}"
+        ```
+
+    ??? variable string "`lazylibrarian_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        lazylibrarian_role_paths_location: "{{ server_appdata_path }}/{{ lazylibrarian_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`lazylibrarian_role_web_subdomain`"
@@ -1066,6 +1082,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         lazylibrarian_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`lazylibrarian_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        lazylibrarian_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`lazylibrarian_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        lazylibrarian_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`lazylibrarian_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        lazylibrarian_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`lazylibrarian_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        lazylibrarian_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`lazylibrarian_role_traefik_crowdsec_enabled`"

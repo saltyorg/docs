@@ -89,6 +89,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         privatebin_name: privatebin
         ```
 
+=== "Paths"
+
+    ??? variable string "`privatebin_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        privatebin_role_paths_folder: "{{ privatebin_name }}"
+        ```
+
+    ??? variable string "`privatebin_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        privatebin_role_paths_location: "{{ server_appdata_path }}/{{ privatebin_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`privatebin_role_web_subdomain`"
@@ -1085,6 +1101,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         privatebin_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`privatebin_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        privatebin_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`privatebin_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        privatebin_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`privatebin_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        privatebin_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`privatebin_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        privatebin_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`privatebin_role_traefik_crowdsec_enabled`"

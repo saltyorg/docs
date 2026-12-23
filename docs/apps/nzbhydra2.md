@@ -140,6 +140,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         nzbhydra2_name: nzbhydra2
         ```
 
+=== "Paths"
+
+    ??? variable string "`nzbhydra2_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        nzbhydra2_role_paths_folder: "{{ nzbhydra2_name }}"
+        ```
+
+    ??? variable string "`nzbhydra2_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        nzbhydra2_role_paths_location: "{{ server_appdata_path }}/{{ nzbhydra2_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`nzbhydra2_role_web_subdomain`"
@@ -1198,6 +1214,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         nzbhydra2_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`nzbhydra2_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        nzbhydra2_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`nzbhydra2_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        nzbhydra2_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`nzbhydra2_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        nzbhydra2_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`nzbhydra2_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        nzbhydra2_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`nzbhydra2_role_traefik_crowdsec_enabled`"

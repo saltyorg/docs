@@ -136,6 +136,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         recyclarr_name: recyclarr
         ```
 
+=== "Paths"
+
+    ??? variable string "`recyclarr_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_paths_folder: "{{ recyclarr_name }}"
+        ```
+
+    ??? variable string "`recyclarr_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_paths_location: "{{ server_appdata_path }}/{{ recyclarr_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`recyclarr_role_api_key`"
@@ -145,6 +161,143 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # uses to send commands to it. Must be at least 32 characters.
         # Type: string
         recyclarr_role_api_key: "{{ recyclarr_saltbox_facts.facts.api_key }}"
+        ```
+
+    ??? variable string "`recyclarr_role_auth_username`"
+
+        ```yaml
+        # Sign-in for the web UI. The password must be 12 to 128 characters and the
+        # username at most 64. Set the password to "" to turn this sign-in off, for
+        # example when signing in through an OpenID Connect provider instead, which is
+        # set up with the RECYCLARR_AUTH_OIDC_ variables in
+        # recyclarr_role_docker_envs_custom.
+        # Type: string
+        recyclarr_role_auth_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`recyclarr_role_auth_password`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_auth_password: "{{ user.pass }}"
+        ```
+
+=== "Web"
+
+    ??? variable string "`recyclarr_role_web_subdomain`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_web_subdomain: "{{ recyclarr_name }}"
+        ```
+
+    ??? variable string "`recyclarr_role_web_domain`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_web_domain: "{{ user.domain }}"
+        ```
+
+    ??? variable string "`recyclarr_role_web_port`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_web_port: "7982"
+        ```
+
+    ??? variable string "`recyclarr_role_web_url`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_web_url: "{{ lookup('role_web', role='recyclarr', scheme='https') }}"
+        ```
+
+=== "DNS"
+
+    ??? variable string "`recyclarr_role_dns_record`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_dns_record: "{{ lookup('role_var', '_web_subdomain', role='recyclarr') }}"
+        ```
+
+    ??? variable string "`recyclarr_role_dns_zone`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_dns_zone: "{{ lookup('role_var', '_web_domain', role='recyclarr') }}"
+        ```
+
+    ??? variable bool "`recyclarr_role_dns_proxy`"
+
+        ```yaml
+        # Type: bool (true/false)
+        recyclarr_role_dns_proxy: "{{ dns_proxied }}"
+        ```
+
+=== "Traefik"
+
+    ??? variable string "`recyclarr_role_traefik_sso_middleware`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_traefik_sso_middleware: "{{ traefik_default_sso_middleware }}"
+        ```
+
+    ??? variable string "`recyclarr_role_traefik_middleware_default`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_traefik_middleware_default: "{{ traefik_default_middleware }}"
+        ```
+
+    ??? variable string "`recyclarr_role_traefik_middleware_custom`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_traefik_middleware_custom: ""
+        ```
+
+    ??? variable string "`recyclarr_role_traefik_middleware_default_api`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_traefik_middleware_default_api: "{{ traefik_default_middleware_api }}"
+        ```
+
+    ??? variable string "`recyclarr_role_traefik_middleware_custom_api`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_traefik_middleware_custom_api: ""
+        ```
+
+    ??? variable string "`recyclarr_role_traefik_certresolver`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_traefik_certresolver: "{{ traefik_default_certresolver }}"
+        ```
+
+    ??? variable bool "`recyclarr_role_traefik_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        recyclarr_role_traefik_enabled: true
+        ```
+
+    ??? variable bool "`recyclarr_role_traefik_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        recyclarr_role_traefik_api_enabled: true
+        ```
+
+    ??? variable string "`recyclarr_role_traefik_api_endpoint`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_traefik_api_endpoint: "PathPrefix(`/api`)"
         ```
 
 === "Docker"
@@ -197,6 +350,12 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         recyclarr_role_docker_envs_default:
           TZ: "{{ tz }}"
           RECYCLARR_API_KEY: "{{ lookup('role_var', '_api_key', role='recyclarr') }}"
+          RECYCLARR_AUTH_USERNAME: "{{ lookup('role_var', '_auth_username', role='recyclarr')
+                                    if (lookup('role_var', '_auth_password', role='recyclarr') | string | length > 0)
+                                    else omit }}"
+          RECYCLARR_AUTH_PASSWORD: "{{ (lookup('role_var', '_auth_password', role='recyclarr') | string)
+                                    if (lookup('role_var', '_auth_password', role='recyclarr') | string | length > 0)
+                                    else omit }}"
         ```
 
     ??? variable dict "`recyclarr_role_docker_envs_custom`"
@@ -903,6 +1062,14 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         recyclarr_role_diun_enabled: true
         ```
 
+    ??? variable bool "`recyclarr_role_dns_enabled`"
+
+        ```yaml
+        # Enable or disable automatic DNS record creation for the container
+        # Type: bool (true/false)
+        recyclarr_role_dns_enabled: true
+        ```
+
     ??? variable bool "`recyclarr_role_docker_controller`"
 
         ```yaml
@@ -963,5 +1130,261 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Apply owner and group recursively without changing child modes
         # Type: bool (true/false)
         recyclarr_role_paths_recursive:
+        ```
+
+    ??? variable list "`recyclarr_role_themepark_addons`"
+
+        ```yaml
+        # ThemePark addon names to enable
+        # Type: list
+        recyclarr_role_themepark_addons:
+        ```
+
+    ??? variable string "`recyclarr_role_themepark_app`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_themepark_app:
+        ```
+
+    ??? variable string "`recyclarr_role_themepark_theme`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_themepark_theme:
+        ```
+
+    ??? variable string "`recyclarr_role_traefik_api_middleware_http`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_traefik_api_middleware_http:
+        ```
+
+    ??? variable bool "`recyclarr_role_traefik_autodetect_enabled`"
+
+        ```yaml
+        # Enable Traefik autodetect middleware for the container
+        # Type: bool (true/false)
+        recyclarr_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`recyclarr_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        recyclarr_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`recyclarr_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        recyclarr_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`recyclarr_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`recyclarr_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_traefik_basicauth_username:
+        ```
+
+    ??? variable bool "`recyclarr_role_traefik_crowdsec_enabled`"
+
+        ```yaml
+        # Enable CrowdSec middleware for the container
+        # Type: bool (true/false)
+        recyclarr_role_traefik_crowdsec_enabled: false
+        ```
+
+    ??? variable bool "`recyclarr_role_traefik_error_pages_enabled`"
+
+        ```yaml
+        # Enable custom error pages middleware for the container
+        # Type: bool (true/false)
+        recyclarr_role_traefik_error_pages_enabled: false
+        ```
+
+    ??? variable bool "`recyclarr_role_traefik_gzip_enabled`"
+
+        ```yaml
+        # Enable gzip compression middleware for the container
+        # Type: bool (true/false)
+        recyclarr_role_traefik_gzip_enabled: false
+        ```
+
+    ??? variable string "`recyclarr_role_traefik_middleware_http`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_traefik_middleware_http:
+        ```
+
+    ??? variable bool "`recyclarr_role_traefik_middleware_http_api_insecure`"
+
+        ```yaml
+        # Type: bool (true/false)
+        recyclarr_role_traefik_middleware_http_api_insecure:
+        ```
+
+    ??? variable bool "`recyclarr_role_traefik_middleware_http_insecure`"
+
+        ```yaml
+        # Type: bool (true/false)
+        recyclarr_role_traefik_middleware_http_insecure:
+        ```
+
+    ??? variable string "`recyclarr_role_traefik_priority`"
+
+        ```yaml
+        # Type: string
+        recyclarr_role_traefik_priority:
+        ```
+
+    ??? variable bool "`recyclarr_role_traefik_robot_enabled`"
+
+        ```yaml
+        # Enable robots.txt middleware for the container
+        # Type: bool (true/false)
+        recyclarr_role_traefik_robot_enabled: true
+        ```
+
+    ??? variable bool "`recyclarr_role_traefik_tailscale_enabled`"
+
+        ```yaml
+        # Enable Tailscale-specific Traefik configuration for the container
+        # Type: bool (true/false)
+        recyclarr_role_traefik_tailscale_enabled: false
+        ```
+
+    ??? variable bool "`recyclarr_role_traefik_wildcard_enabled`"
+
+        ```yaml
+        # Enable wildcard certificate for the container
+        # Type: bool (true/false)
+        recyclarr_role_traefik_wildcard_enabled: true
+        ```
+
+    ??? variable string "`recyclarr_role_web_api_http_port`"
+
+        ```yaml
+        # Type: string (quoted number)
+        recyclarr_role_web_api_http_port:
+        ```
+
+    ??? variable string "`recyclarr_role_web_api_http_scheme`"
+
+        ```yaml
+        # Type: string ("http"/"https")
+        recyclarr_role_web_api_http_scheme:
+        ```
+
+    ??? variable dict "`recyclarr_role_web_api_http_serverstransport`"
+
+        ```yaml
+        # Type: dict/omit
+        recyclarr_role_web_api_http_serverstransport:
+        ```
+
+    ??? variable string "`recyclarr_role_web_api_port`"
+
+        ```yaml
+        # Type: string (quoted number)
+        recyclarr_role_web_api_port:
+        ```
+
+    ??? variable string "`recyclarr_role_web_api_scheme`"
+
+        ```yaml
+        # Type: string ("http"/"https")
+        recyclarr_role_web_api_scheme:
+        ```
+
+    ??? variable dict "`recyclarr_role_web_api_serverstransport`"
+
+        ```yaml
+        # Type: dict/omit
+        recyclarr_role_web_api_serverstransport:
+        ```
+
+    ??? variable list "`recyclarr_role_web_fqdn_override`"
+
+        ```yaml
+        # Override the Traefik fully qualified domain name (FQDN) for the container
+        # Type: list
+        recyclarr_role_web_fqdn_override:
+        ```
+
+        !!! example "Example Override"
+
+            ```yaml
+            recyclarr_role_web_fqdn_override:
+              - "{{ traefik_host }}"
+              - "recyclarr2.{{ user.domain }}"
+              - "recyclarr.otherdomain.tld"
+            ```
+
+            Note: Include `{{ traefik_host }}` to preserve the default FQDN alongside your custom entries
+
+
+    ??? variable string "`recyclarr_role_web_host_override`"
+
+        ```yaml
+        # Override the Traefik web host configuration for the container
+        # Type: string
+        recyclarr_role_web_host_override:
+        ```
+
+        !!! example "Example Override"
+
+            ```yaml
+            recyclarr_role_web_host_override: "Host(`{{ traefik_host }}`) || Host(`{{ 'recyclarr2.' + user.domain }}`)"
+            ```
+
+            Note: Use `{{ traefik_host }}` to include the default host configuration in your custom rule
+
+
+    ??? variable string "`recyclarr_role_web_http_port`"
+
+        ```yaml
+        # Type: string (quoted number)
+        recyclarr_role_web_http_port:
+        ```
+
+    ??? variable string "`recyclarr_role_web_http_scheme`"
+
+        ```yaml
+        # Type: string ("http"/"https")
+        recyclarr_role_web_http_scheme:
+        ```
+
+    ??? variable dict "`recyclarr_role_web_http_serverstransport`"
+
+        ```yaml
+        # Type: dict/omit
+        recyclarr_role_web_http_serverstransport:
+        ```
+
+    ??? variable string "`recyclarr_role_web_scheme`"
+
+        ```yaml
+        # URL scheme to use for web access to the container
+        # Type: string ("http"/"https")
+        recyclarr_role_web_scheme:
+        ```
+
+    ??? variable dict "`recyclarr_role_web_serverstransport`"
+
+        ```yaml
+        # Type: dict/omit
+        recyclarr_role_web_serverstransport:
         ```
 <!-- END SALTBOX MANAGED VARIABLES SECTION -->

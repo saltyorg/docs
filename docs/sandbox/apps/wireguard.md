@@ -89,7 +89,40 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         wireguard_name: wireguard
         ```
 
+=== "Paths"
+
+    ??? variable string "`wireguard_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        wireguard_role_paths_folder: "{{ wireguard_name }}"
+        ```
+
+    ??? variable string "`wireguard_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        wireguard_role_paths_location: "{{ server_appdata_path }}/{{ wireguard_role_paths_folder }}"
+        ```
+
 === "Settings"
+
+    ??? variable string "`wireguard_role_admin_username`"
+
+        ```yaml
+        # Login for the account wg-easy creates when WireGuard is first installed.
+        # The password must be at least 12 characters. Changing these later doesn't
+        # change the existing account.
+        # Type: string
+        wireguard_role_admin_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`wireguard_role_admin_password`"
+
+        ```yaml
+        # Type: string
+        wireguard_role_admin_password: "{{ user.pass }}"
+        ```
 
     ??? variable string "`wireguard_role_listen_port`"
 
@@ -306,8 +339,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Type: dict
         wireguard_role_docker_envs_setup:
           INIT_ENABLED: "true"
-          INIT_USERNAME: "{{ user.name }}"
-          INIT_PASSWORD: "{{ user.pass }}"
+          INIT_USERNAME: "{{ lookup('role_var', '_admin_username', role='wireguard') | string }}"
+          INIT_PASSWORD: "{{ lookup('role_var', '_admin_password', role='wireguard') | string }}"
           INIT_HOST: "{{ lookup('role_var', '_web_host', role='wireguard') }}"
           INIT_PORT: "{{ lookup('role_var', '_listen_port', role='wireguard') }}"
           INIT_DNS: "{{ lookup('role_var', '_dns', role='wireguard') }}"
@@ -1157,6 +1190,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         wireguard_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`wireguard_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        wireguard_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`wireguard_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        wireguard_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`wireguard_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        wireguard_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`wireguard_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        wireguard_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`wireguard_role_traefik_crowdsec_enabled`"

@@ -107,6 +107,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             requestrr_instances: ["requestrr", "requestrr2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`requestrr_role_paths_folder`{ .sb-show-on-unchecked }`requestrr_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        requestrr_role_paths_folder: "{{ requestrr_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        requestrr_role_paths_folder: "{{ requestrr_name }}"
+        ```
+
+    ??? variable string "`requestrr_role_paths_location`{ .sb-show-on-unchecked }`requestrr2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        requestrr_role_paths_location: "{{ server_appdata_path }}/{{ requestrr_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        requestrr2_paths_location: "{{ server_appdata_path }}/{{ requestrr_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`requestrr_role_web_subdomain`{ .sb-show-on-unchecked }`requestrr2_web_subdomain`{ .sb-show-on-checked }"
@@ -1765,6 +1793,54 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for containers
         # Type: bool (true/false)
         requestrr2_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`requestrr_role_traefik_basicauth_api_enabled`{ .sb-show-on-unchecked }`requestrr2_traefik_basicauth_api_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        requestrr_role_traefik_basicauth_api_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        requestrr2_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`requestrr_role_traefik_basicauth_enabled`{ .sb-show-on-unchecked }`requestrr2_traefik_basicauth_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        requestrr_role_traefik_basicauth_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        requestrr2_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`requestrr_role_traefik_basicauth_password`{ .sb-show-on-unchecked }`requestrr2_traefik_basicauth_password`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        requestrr_role_traefik_basicauth_password:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        requestrr2_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`requestrr_role_traefik_basicauth_username`{ .sb-show-on-unchecked }`requestrr2_traefik_basicauth_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        requestrr_role_traefik_basicauth_username:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        requestrr2_traefik_basicauth_username:
         ```
 
     ??? variable bool "`requestrr_role_traefik_crowdsec_enabled`{ .sb-show-on-unchecked }`requestrr2_traefik_crowdsec_enabled`{ .sb-show-on-checked }"

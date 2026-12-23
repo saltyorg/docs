@@ -89,6 +89,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         filebot_name: filebot
         ```
 
+=== "Paths"
+
+    ??? variable string "`filebot_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        filebot_role_paths_folder: "{{ filebot_name }}"
+        ```
+
+    ??? variable string "`filebot_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        filebot_role_paths_location: "{{ server_appdata_path }}/{{ filebot_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`filebot_role_web_subdomain`"
@@ -1070,6 +1086,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         filebot_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`filebot_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        filebot_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`filebot_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        filebot_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`filebot_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        filebot_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`filebot_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        filebot_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`filebot_role_traefik_crowdsec_enabled`"

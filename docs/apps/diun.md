@@ -84,6 +84,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         diun_name: diun
         ```
 
+=== "Paths"
+
+    ??? variable string "`diun_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        diun_role_paths_folder: "{{ diun_name }}"
+        ```
+
+    ??? variable string "`diun_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        diun_role_paths_location: "{{ server_appdata_path }}/{{ diun_role_paths_folder }}"
+        ```
+
 === "Docker"
 
     <h5>Container</h5>

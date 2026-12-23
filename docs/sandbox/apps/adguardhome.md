@@ -93,6 +93,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         adguardhome_name: adguardhome
         ```
 
+=== "Paths"
+
+    ??? variable string "`adguardhome_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        adguardhome_role_paths_folder: "{{ adguardhome_name }}"
+        ```
+
+    ??? variable string "`adguardhome_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        adguardhome_role_paths_location: "{{ server_appdata_path }}/{{ adguardhome_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`adguardhome_role_web_subdomain`"
@@ -1072,6 +1088,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         adguardhome_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`adguardhome_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        adguardhome_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`adguardhome_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        adguardhome_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`adguardhome_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        adguardhome_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`adguardhome_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        adguardhome_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`adguardhome_role_traefik_crowdsec_enabled`"

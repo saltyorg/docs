@@ -89,6 +89,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         sqlitebrowser_name: sqlitebrowser
         ```
 
+=== "Paths"
+
+    ??? variable string "`sqlitebrowser_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        sqlitebrowser_role_paths_folder: "{{ sqlitebrowser_name }}"
+        ```
+
+    ??? variable string "`sqlitebrowser_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        sqlitebrowser_role_paths_location: "{{ server_appdata_path }}/{{ sqlitebrowser_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`sqlitebrowser_role_web_subdomain`"
@@ -1074,6 +1090,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         sqlitebrowser_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`sqlitebrowser_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        sqlitebrowser_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`sqlitebrowser_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        sqlitebrowser_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`sqlitebrowser_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        sqlitebrowser_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`sqlitebrowser_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        sqlitebrowser_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`sqlitebrowser_role_traefik_crowdsec_enabled`"

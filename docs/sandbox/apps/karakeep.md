@@ -92,6 +92,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         karakeep_name: karakeep
         ```
 
+=== "Paths"
+
+    ??? variable string "`karakeep_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        karakeep_role_paths_folder: "{{ karakeep_name }}"
+        ```
+
+    ??? variable string "`karakeep_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        karakeep_role_paths_location: "{{ server_appdata_path }}/{{ karakeep_role_paths_folder }}"
+        ```
+
 === "Container Dependant Variables"
 
     ??? variable string "`karakeep_meili_name`"
@@ -1107,6 +1123,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         karakeep_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`karakeep_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        karakeep_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`karakeep_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        karakeep_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`karakeep_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        karakeep_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`karakeep_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        karakeep_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`karakeep_role_traefik_crowdsec_enabled`"

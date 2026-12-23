@@ -162,7 +162,65 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             qbittorrentvpn_instances: ["qbittorrentvpn", "qbittorrentvpn2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`qbittorrentvpn_role_paths_folder`{ .sb-show-on-unchecked }`qbittorrentvpn_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        qbittorrentvpn_role_paths_folder: "{{ qbittorrentvpn_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        qbittorrentvpn_role_paths_folder: "{{ qbittorrentvpn_name }}"
+        ```
+
+    ??? variable string "`qbittorrentvpn_role_paths_location`{ .sb-show-on-unchecked }`qbittorrentvpn2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        qbittorrentvpn_role_paths_location: "{{ server_appdata_path }}/{{ qbittorrentvpn_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        qbittorrentvpn2_paths_location: "{{ server_appdata_path }}/{{ qbittorrentvpn_role_paths_folder }}"
+        ```
+
 === "Settings"
+
+    ??? variable string "`qbittorrentvpn_role_web_username`{ .sb-show-on-unchecked }`qbittorrentvpn2_web_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Web UI login written to qBittorrent's config when it is first installed.
+        # Changing these later has no effect; change the login in qBittorrent's
+        # settings instead.
+        # Type: string
+        qbittorrentvpn_role_web_username: "{{ user.name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Web UI login written to qBittorrent's config when it is first installed.
+        # Changing these later has no effect; change the login in qBittorrent's
+        # settings instead.
+        # Type: string
+        qbittorrentvpn2_web_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`qbittorrentvpn_role_web_password`{ .sb-show-on-unchecked }`qbittorrentvpn2_web_password`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        qbittorrentvpn_role_web_password: "{{ user.pass }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        qbittorrentvpn2_web_password: "{{ user.pass }}"
+        ```
 
     ??? variable string "`qbittorrentvpn_log_level_daemon`{ .sb-show-on-unchecked }`qbittorrentvpn2_log_level_daemon`{ .sb-show-on-checked }"
 
@@ -1962,6 +2020,54 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for containers
         # Type: bool (true/false)
         qbittorrentvpn2_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`qbittorrentvpn_role_traefik_basicauth_api_enabled`{ .sb-show-on-unchecked }`qbittorrentvpn2_traefik_basicauth_api_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        qbittorrentvpn_role_traefik_basicauth_api_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        qbittorrentvpn2_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`qbittorrentvpn_role_traefik_basicauth_enabled`{ .sb-show-on-unchecked }`qbittorrentvpn2_traefik_basicauth_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        qbittorrentvpn_role_traefik_basicauth_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        qbittorrentvpn2_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`qbittorrentvpn_role_traefik_basicauth_password`{ .sb-show-on-unchecked }`qbittorrentvpn2_traefik_basicauth_password`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        qbittorrentvpn_role_traefik_basicauth_password:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        qbittorrentvpn2_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`qbittorrentvpn_role_traefik_basicauth_username`{ .sb-show-on-unchecked }`qbittorrentvpn2_traefik_basicauth_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        qbittorrentvpn_role_traefik_basicauth_username:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        qbittorrentvpn2_traefik_basicauth_username:
         ```
 
     ??? variable bool "`qbittorrentvpn_role_traefik_crowdsec_enabled`{ .sb-show-on-unchecked }`qbittorrentvpn2_traefik_crowdsec_enabled`{ .sb-show-on-checked }"

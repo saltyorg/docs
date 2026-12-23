@@ -86,6 +86,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         arcane_name: arcane
         ```
 
+=== "Paths"
+
+    ??? variable string "`arcane_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        arcane_role_paths_folder: "{{ arcane_name }}"
+        ```
+
+    ??? variable string "`arcane_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        arcane_role_paths_location: "{{ server_appdata_path }}/{{ arcane_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`arcane_role_admin_username`"
@@ -1232,6 +1248,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         arcane_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`arcane_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        arcane_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`arcane_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        arcane_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`arcane_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        arcane_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`arcane_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        arcane_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`arcane_role_traefik_crowdsec_enabled`"

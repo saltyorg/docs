@@ -123,6 +123,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             rutorrent_instances: ["rutorrent", "rutorrent2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`rutorrent_role_paths_folder`{ .sb-show-on-unchecked }`rutorrent_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        rutorrent_role_paths_folder: "rtorrent-{{ rutorrent_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        rutorrent_role_paths_folder: "rtorrent-{{ rutorrent_name }}"
+        ```
+
+    ??? variable string "`rutorrent_role_paths_location`{ .sb-show-on-unchecked }`rutorrent2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        rutorrent_role_paths_location: "{{ server_appdata_path }}/{{ rutorrent_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        rutorrent2_paths_location: "{{ server_appdata_path }}/{{ rutorrent_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable bool "`rutorrent_role_webdav_enable`{ .sb-show-on-unchecked }`rutorrent2_webdav_enable`{ .sb-show-on-checked }"
@@ -1043,16 +1071,60 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         rutorrent2_traefik_middleware_custom: ""
         ```
 
-    ??? variable string "`rutorrent_role_traefik_middleware_basicauth`{ .sb-show-on-unchecked }`rutorrent2_traefik_middleware_basicauth`{ .sb-show-on-checked }"
+    ??? variable bool "`rutorrent_role_traefik_basicauth_api_enabled`{ .sb-show-on-unchecked }`rutorrent2_traefik_basicauth_api_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Asks for a login on ruTorrent's /RPC API and its WebDAV address, which skip
+        # SSO.
+        # Type: bool (true/false)
+        rutorrent_role_traefik_basicauth_api_enabled: true
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Asks for a login on ruTorrent's /RPC API and its WebDAV address, which skip
+        # SSO.
+        # Type: bool (true/false)
+        rutorrent2_traefik_basicauth_api_enabled: true
+        ```
+
+    ??? variable string "`rutorrent_role_traefik_basicauth_username`{ .sb-show-on-unchecked }`rutorrent2_traefik_basicauth_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Login for ruTorrent's /RPC API and WebDAV address. Changes take effect the
+        # next time ruTorrent is installed.
+        # Type: string
+        rutorrent_role_traefik_basicauth_username: "{{ user.name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Login for ruTorrent's /RPC API and WebDAV address. Changes take effect the
+        # next time ruTorrent is installed.
+        # Type: string
+        rutorrent2_traefik_basicauth_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`rutorrent_role_traefik_basicauth_password`{ .sb-show-on-unchecked }`rutorrent2_traefik_basicauth_password`{ .sb-show-on-checked }"
 
         ```yaml { .sb-show-on-unchecked }
         # Type: string
-        rutorrent_role_traefik_middleware_basicauth: "{{ rutorrent_name }}-auth,{{ traefik_default_middleware_api }}"
+        rutorrent_role_traefik_basicauth_password: "{{ user.pass }}"
         ```
 
         ```yaml { .sb-show-on-checked }
         # Type: string
-        rutorrent2_traefik_middleware_basicauth: "{{ rutorrent_name }}-auth,{{ traefik_default_middleware_api }}"
+        rutorrent2_traefik_basicauth_password: "{{ user.pass }}"
+        ```
+
+    ??? variable string "`rutorrent_role_traefik_middleware_basicauth`{ .sb-show-on-unchecked }`rutorrent2_traefik_middleware_basicauth`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        rutorrent_role_traefik_middleware_basicauth: "{{ traefik_default_middleware_api }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        rutorrent2_traefik_middleware_basicauth: "{{ traefik_default_middleware_api }}"
         ```
 
     ??? variable string "`rutorrent_role_traefik_middleware_default_api`{ .sb-show-on-unchecked }`rutorrent2_traefik_middleware_default_api`{ .sb-show-on-checked }"
@@ -1515,18 +1587,16 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
 
     <h5>Labels</h5>
 
-    ??? variable list "`rutorrent_role_docker_labels_default`{ .sb-show-on-unchecked }`rutorrent2_docker_labels_default`{ .sb-show-on-checked }"
+    ??? variable dict "`rutorrent_role_docker_labels_default`{ .sb-show-on-unchecked }`rutorrent2_docker_labels_default`{ .sb-show-on-checked }"
 
         ```yaml { .sb-show-on-unchecked }
-        # Type: list
-        rutorrent_role_docker_labels_default:
-          - '{ "traefik.http.middlewares.{{ rutorrent_name }}-auth.basicauth.usersfile": "/etc/traefik/auth" }'
+        # Type: dict
+        rutorrent_role_docker_labels_default: {}
         ```
 
         ```yaml { .sb-show-on-checked }
-        # Type: list
-        rutorrent2_docker_labels_default:
-          - '{ "traefik.http.middlewares.{{ rutorrent_name }}-auth.basicauth.usersfile": "/etc/traefik/auth" }'
+        # Type: dict
+        rutorrent2_docker_labels_default: {}
         ```
 
     ??? variable list "`rutorrent_role_docker_labels_webdav_template`{ .sb-show-on-unchecked }`rutorrent2_docker_labels_webdav_template`{ .sb-show-on-checked }"
@@ -2921,6 +2991,18 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for containers
         # Type: bool (true/false)
         rutorrent2_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`rutorrent_role_traefik_basicauth_enabled`{ .sb-show-on-unchecked }`rutorrent2_traefik_basicauth_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        rutorrent_role_traefik_basicauth_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        rutorrent2_traefik_basicauth_enabled:
         ```
 
     ??? variable bool "`rutorrent_role_traefik_crowdsec_enabled`{ .sb-show-on-unchecked }`rutorrent2_traefik_crowdsec_enabled`{ .sb-show-on-checked }"

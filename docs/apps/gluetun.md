@@ -234,6 +234,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             gluetun_instances: ["gluetun", "gluetun2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`gluetun_role_paths_folder`{ .sb-show-on-unchecked }`gluetun_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        gluetun_role_paths_folder: "{{ gluetun_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        gluetun_role_paths_folder: "{{ gluetun_name }}"
+        ```
+
+    ??? variable string "`gluetun_role_paths_location`{ .sb-show-on-unchecked }`gluetun2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        gluetun_role_paths_location: "{{ server_appdata_path }}/{{ gluetun_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        gluetun2_paths_location: "{{ server_appdata_path }}/{{ gluetun_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     This section is organized into multiple subsections

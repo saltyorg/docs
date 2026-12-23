@@ -587,6 +587,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             radarr_instances: ["radarr", "radarr2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`radarr_role_paths_folder`{ .sb-show-on-unchecked }`radarr_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        radarr_role_paths_folder: "{{ radarr_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        radarr_role_paths_folder: "{{ radarr_name }}"
+        ```
+
+    ??? variable string "`radarr_role_paths_location`{ .sb-show-on-unchecked }`radarr2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        radarr_role_paths_location: "{{ server_appdata_path }}/{{ radarr_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        radarr2_paths_location: "{{ server_appdata_path }}/{{ radarr_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable bool "`radarr_role_external_auth`{ .sb-show-on-unchecked }`radarr2_external_auth`{ .sb-show-on-checked }"
@@ -2397,6 +2425,54 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for containers
         # Type: bool (true/false)
         radarr2_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`radarr_role_traefik_basicauth_api_enabled`{ .sb-show-on-unchecked }`radarr2_traefik_basicauth_api_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        radarr_role_traefik_basicauth_api_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        radarr2_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`radarr_role_traefik_basicauth_enabled`{ .sb-show-on-unchecked }`radarr2_traefik_basicauth_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        radarr_role_traefik_basicauth_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        radarr2_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`radarr_role_traefik_basicauth_password`{ .sb-show-on-unchecked }`radarr2_traefik_basicauth_password`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        radarr_role_traefik_basicauth_password:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        radarr2_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`radarr_role_traefik_basicauth_username`{ .sb-show-on-unchecked }`radarr2_traefik_basicauth_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        radarr_role_traefik_basicauth_username:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        radarr2_traefik_basicauth_username:
         ```
 
     ??? variable bool "`radarr_role_traefik_crowdsec_enabled`{ .sb-show-on-unchecked }`radarr2_traefik_crowdsec_enabled`{ .sb-show-on-checked }"

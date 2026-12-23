@@ -86,6 +86,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         influxdb_name: influxdb
         ```
 
+=== "Paths"
+
+    ??? variable string "`influxdb_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        influxdb_role_paths_folder: "{{ influxdb_name }}"
+        ```
+
+    ??? variable string "`influxdb_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        influxdb_role_paths_location: "{{ server_appdata_path }}/{{ influxdb_role_paths_folder }}"
+        ```
+
 === "Docker"
 
     <h5>Container</h5>

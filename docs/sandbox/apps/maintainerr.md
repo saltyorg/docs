@@ -161,6 +161,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             maintainerr_instances: ["maintainerr", "maintainerr2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`maintainerr_role_paths_folder`{ .sb-show-on-unchecked }`maintainerr_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        maintainerr_role_paths_folder: "{{ maintainerr_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        maintainerr_role_paths_folder: "{{ maintainerr_name }}"
+        ```
+
+    ??? variable string "`maintainerr_role_paths_location`{ .sb-show-on-unchecked }`maintainerr2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        maintainerr_role_paths_location: "{{ server_appdata_path }}/{{ maintainerr_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        maintainerr2_paths_location: "{{ server_appdata_path }}/{{ maintainerr_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`maintainerr_role_web_subdomain`{ .sb-show-on-unchecked }`maintainerr2_web_subdomain`{ .sb-show-on-checked }"
@@ -1815,6 +1843,54 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for containers
         # Type: bool (true/false)
         maintainerr2_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`maintainerr_role_traefik_basicauth_api_enabled`{ .sb-show-on-unchecked }`maintainerr2_traefik_basicauth_api_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        maintainerr_role_traefik_basicauth_api_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        maintainerr2_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`maintainerr_role_traefik_basicauth_enabled`{ .sb-show-on-unchecked }`maintainerr2_traefik_basicauth_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        maintainerr_role_traefik_basicauth_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        maintainerr2_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`maintainerr_role_traefik_basicauth_password`{ .sb-show-on-unchecked }`maintainerr2_traefik_basicauth_password`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        maintainerr_role_traefik_basicauth_password:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        maintainerr2_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`maintainerr_role_traefik_basicauth_username`{ .sb-show-on-unchecked }`maintainerr2_traefik_basicauth_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        maintainerr_role_traefik_basicauth_username:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        maintainerr2_traefik_basicauth_username:
         ```
 
     ??? variable bool "`maintainerr_role_traefik_crowdsec_enabled`{ .sb-show-on-unchecked }`maintainerr2_traefik_crowdsec_enabled`{ .sb-show-on-checked }"

@@ -87,7 +87,46 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         semaphoreui_name: semaphoreui
         ```
 
+=== "Paths"
+
+    ??? variable string "`semaphoreui_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        semaphoreui_role_paths_folder: "{{ semaphoreui_name }}"
+        ```
+
+    ??? variable string "`semaphoreui_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        semaphoreui_role_paths_location: "{{ server_appdata_path }}/{{ semaphoreui_role_paths_folder }}"
+        ```
+
 === "Settings"
+
+    ??? variable string "`semaphoreui_role_admin_username`"
+
+        ```yaml
+        # Login for the administrator created when Semaphore is first set up.
+        # Changing these later doesn't change the existing account.
+        # Type: string
+        semaphoreui_role_admin_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`semaphoreui_role_admin_email`"
+
+        ```yaml
+        # Type: string
+        semaphoreui_role_admin_email: "{{ user.email }}"
+        ```
+
+    ??? variable string "`semaphoreui_role_admin_password`"
+
+        ```yaml
+        # Type: string
+        semaphoreui_role_admin_password: "{{ user.pass }}"
+        ```
 
     ??? variable bool "`semaphoreui_role_postgres_deploy`"
 
@@ -345,10 +384,10 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           SEMAPHORE_DB_DIALECT: "postgres"
           SEMAPHORE_DB: "{{ lookup('role_var', '_postgres_docker_env_db', role='semaphoreui') }}"
           SEMAPHORE_PLAYBOOK_PATH: "{{ lookup('role_var', '_paths_location', role='semaphoreui') }}/playbooks"
-          SEMAPHORE_ADMIN_PASSWORD: "{{ user.pass }}"
-          SEMAPHORE_ADMIN_NAME: "{{ user.name }}"
-          SEMAPHORE_ADMIN_EMAIL: "{{ user.email }}"
-          SEMAPHORE_ADMIN: "{{ user.name }}"
+          SEMAPHORE_ADMIN_PASSWORD: "{{ lookup('role_var', '_admin_password', role='semaphoreui') | string }}"
+          SEMAPHORE_ADMIN_NAME: "{{ lookup('role_var', '_admin_username', role='semaphoreui') | string }}"
+          SEMAPHORE_ADMIN_EMAIL: "{{ lookup('role_var', '_admin_email', role='semaphoreui') | string }}"
+          SEMAPHORE_ADMIN: "{{ lookup('role_var', '_admin_username', role='semaphoreui') | string }}"
           SEMAPHORE_ACCESS_KEY_ENCRYPTION: "{{ semaphoreui_saltbox_facts.facts.secret_key }}"
           TZ: "{{ timezone }}"
         ```
@@ -1149,6 +1188,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         semaphoreui_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`semaphoreui_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        semaphoreui_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`semaphoreui_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        semaphoreui_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`semaphoreui_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        semaphoreui_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`semaphoreui_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        semaphoreui_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`semaphoreui_role_traefik_crowdsec_enabled`"

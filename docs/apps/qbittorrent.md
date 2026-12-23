@@ -208,6 +208,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             qbittorrent_instances: ["qbittorrent", "qbittorrent2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`qbittorrent_role_paths_folder`{ .sb-show-on-unchecked }`qbittorrent_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        qbittorrent_role_paths_folder: "{{ qbittorrent_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        qbittorrent_role_paths_folder: "{{ qbittorrent_name }}"
+        ```
+
+    ??? variable string "`qbittorrent_role_paths_location`{ .sb-show-on-unchecked }`qbittorrent2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        qbittorrent_role_paths_location: "{{ server_appdata_path }}/{{ qbittorrent_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        qbittorrent2_paths_location: "{{ server_appdata_path }}/{{ qbittorrent_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable bool "`qbittorrent_role_host_install`{ .sb-show-on-unchecked }`qbittorrent2_host_install`{ .sb-show-on-checked }"
@@ -278,6 +306,36 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Options are: Delete or MoveToTrash
         # Type: string
         qbittorrent2_torrent_content_remove_option: "Delete"
+        ```
+
+    ??? variable string "`qbittorrent_role_web_username`{ .sb-show-on-unchecked }`qbittorrent2_web_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Web UI login written to qBittorrent's config when it is first installed. The
+        # MOTD's config also uses them each time it is generated, so if you change them
+        # later, change the login in qBittorrent's settings to match.
+        # Type: string
+        qbittorrent_role_web_username: "{{ user.name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Web UI login written to qBittorrent's config when it is first installed. The
+        # MOTD's config also uses them each time it is generated, so if you change them
+        # later, change the login in qBittorrent's settings to match.
+        # Type: string
+        qbittorrent2_web_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`qbittorrent_role_web_password`{ .sb-show-on-unchecked }`qbittorrent2_web_password`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        qbittorrent_role_web_password: "{{ user.pass }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        qbittorrent2_web_password: "{{ user.pass }}"
         ```
 
 === "Host Install"
@@ -2238,6 +2296,54 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for containers
         # Type: bool (true/false)
         qbittorrent2_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`qbittorrent_role_traefik_basicauth_api_enabled`{ .sb-show-on-unchecked }`qbittorrent2_traefik_basicauth_api_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        qbittorrent_role_traefik_basicauth_api_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        qbittorrent2_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`qbittorrent_role_traefik_basicauth_enabled`{ .sb-show-on-unchecked }`qbittorrent2_traefik_basicauth_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        qbittorrent_role_traefik_basicauth_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        qbittorrent2_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`qbittorrent_role_traefik_basicauth_password`{ .sb-show-on-unchecked }`qbittorrent2_traefik_basicauth_password`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        qbittorrent_role_traefik_basicauth_password:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        qbittorrent2_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`qbittorrent_role_traefik_basicauth_username`{ .sb-show-on-unchecked }`qbittorrent2_traefik_basicauth_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        qbittorrent_role_traefik_basicauth_username:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        qbittorrent2_traefik_basicauth_username:
         ```
 
     ??? variable bool "`qbittorrent_role_traefik_crowdsec_enabled`{ .sb-show-on-unchecked }`qbittorrent2_traefik_crowdsec_enabled`{ .sb-show-on-checked }"

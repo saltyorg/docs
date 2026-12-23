@@ -88,6 +88,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         homepage_name: homepage
         ```
 
+=== "Paths"
+
+    ??? variable string "`homepage_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        homepage_role_paths_folder: "{{ homepage_name }}"
+        ```
+
+    ??? variable string "`homepage_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        homepage_role_paths_location: "{{ server_appdata_path }}/{{ homepage_role_paths_folder }}"
+        ```
+
 === "Docker Socket Proxy"
 
     ??? variable dict "`homepage_role_docker_socket_proxy_envs`"
@@ -1081,6 +1097,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         homepage_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`homepage_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        homepage_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`homepage_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        homepage_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`homepage_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        homepage_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`homepage_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        homepage_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`homepage_role_traefik_crowdsec_enabled`"

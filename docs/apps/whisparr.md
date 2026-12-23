@@ -105,6 +105,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             whisparr_instances: ["whisparr", "whisparr2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`whisparr_role_paths_folder`{ .sb-show-on-unchecked }`whisparr_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        whisparr_role_paths_folder: "{{ whisparr_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        whisparr_role_paths_folder: "{{ whisparr_name }}"
+        ```
+
+    ??? variable string "`whisparr_role_paths_location`{ .sb-show-on-unchecked }`whisparr2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        whisparr_role_paths_location: "{{ server_appdata_path }}/{{ whisparr_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        whisparr2_paths_location: "{{ server_appdata_path }}/{{ whisparr_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable bool "`whisparr_role_external_auth`{ .sb-show-on-unchecked }`whisparr2_external_auth`{ .sb-show-on-checked }"
@@ -1901,6 +1929,54 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for containers
         # Type: bool (true/false)
         whisparr2_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`whisparr_role_traefik_basicauth_api_enabled`{ .sb-show-on-unchecked }`whisparr2_traefik_basicauth_api_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        whisparr_role_traefik_basicauth_api_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        whisparr2_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`whisparr_role_traefik_basicauth_enabled`{ .sb-show-on-unchecked }`whisparr2_traefik_basicauth_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        whisparr_role_traefik_basicauth_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        whisparr2_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`whisparr_role_traefik_basicauth_password`{ .sb-show-on-unchecked }`whisparr2_traefik_basicauth_password`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        whisparr_role_traefik_basicauth_password:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        whisparr2_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`whisparr_role_traefik_basicauth_username`{ .sb-show-on-unchecked }`whisparr2_traefik_basicauth_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        whisparr_role_traefik_basicauth_username:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        whisparr2_traefik_basicauth_username:
         ```
 
     ??? variable bool "`whisparr_role_traefik_crowdsec_enabled`{ .sb-show-on-unchecked }`whisparr2_traefik_crowdsec_enabled`{ .sb-show-on-checked }"

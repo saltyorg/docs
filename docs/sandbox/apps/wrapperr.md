@@ -86,6 +86,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         wrapperr_name: wrapperr
         ```
 
+=== "Paths"
+
+    ??? variable string "`wrapperr_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        wrapperr_role_paths_folder: "{{ wrapperr_name }}"
+        ```
+
+    ??? variable string "`wrapperr_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        wrapperr_role_paths_location: "{{ server_appdata_path }}/{{ wrapperr_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`wrapperr_role_web_subdomain`"
@@ -1052,6 +1068,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         wrapperr_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`wrapperr_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        wrapperr_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`wrapperr_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        wrapperr_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`wrapperr_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        wrapperr_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`wrapperr_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        wrapperr_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`wrapperr_role_traefik_crowdsec_enabled`"

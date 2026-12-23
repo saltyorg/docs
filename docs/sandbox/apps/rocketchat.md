@@ -88,36 +88,59 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         rocketchat_name: rocketchat
         ```
 
-=== "Settings"
+=== "Paths"
 
-    ??? variable string "`rocketchat_mongodb_role_docker_image_tag`"
+    ??? variable string "`rocketchat_role_paths_folder`"
 
         ```yaml
         # Type: string
-        rocketchat_mongodb_role_docker_image_tag: "8.2"
+        rocketchat_role_paths_folder: "{{ rocketchat_name }}"
         ```
 
-    ??? variable list "`rocketchat_mongodb_role_docker_commands`"
+    ??? variable string "`rocketchat_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        rocketchat_role_paths_location: "{{ server_appdata_path }}/{{ rocketchat_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`rocketchat_role_mongodb_name`"
+
+        ```yaml
+        # Type: string
+        rocketchat_role_mongodb_name: "{{ rocketchat_name }}-mongo"
+        ```
+
+    ??? variable string "`rocketchat_role_mongodb_docker_image_tag`"
+
+        ```yaml
+        # Type: string
+        rocketchat_role_mongodb_docker_image_tag: "8.2"
+        ```
+
+    ??? variable list "`rocketchat_role_mongodb_docker_commands`"
 
         ```yaml
         # Type: list
-        rocketchat_mongodb_role_docker_commands:
+        rocketchat_role_mongodb_docker_commands:
           - "mongod --oplogSize 128 --replSet rs0"
         ```
 
-    ??? variable list "`rocketchat_mongodb_role_docker_volumes_custom`"
+    ??? variable list "`rocketchat_role_mongodb_docker_volumes_custom`"
 
         ```yaml
         # Type: list
-        rocketchat_mongodb_role_docker_volumes_custom:
+        rocketchat_role_mongodb_docker_volumes_custom:
           - "{{ lookup('role_var', '_paths_location', role='rocketchat') }}/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro"
         ```
 
-    ??? variable string "`rocketchat_mongodb_role_paths_location`"
+    ??? variable string "`rocketchat_role_mongodb_paths_location`"
 
         ```yaml
         # Type: string
-        rocketchat_mongodb_role_paths_location: "{{ lookup('role_var', '_paths_location', role='rocketchat') }}/mongo"
+        rocketchat_role_mongodb_paths_location: "{{ lookup('role_var', '_paths_location', role='rocketchat') }}/mongo"
         ```
 
 === "Web"
@@ -288,8 +311,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         rocketchat_role_docker_envs_default:
           TZ: "{{ tz }}"
           ROOT_URL: "{{ lookup('role_var', '_web_url', role='rocketchat') }}"
-          MONGO_URL: "mongodb://rocketchat-mongo:27017/rocketchat?replicaSet=rs0&directConnection=true"
-          MONGO_OPLOG_URL: "mongodb://rocketchat-mongo:27017/local?replicaSet=rs0&directConnection=true"
+          MONGO_URL: "mongodb://{{ lookup('role_var', '_mongodb_name', role='rocketchat') }}:27017/rocketchat?replicaSet=rs0&directConnection=true"
+          MONGO_OPLOG_URL: "mongodb://{{ lookup('role_var', '_mongodb_name', role='rocketchat') }}:27017/local?replicaSet=rs0&directConnection=true"
           DEPLOY_METHOD: "docker"
         ```
 
@@ -1110,6 +1133,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         rocketchat_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`rocketchat_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        rocketchat_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`rocketchat_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        rocketchat_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`rocketchat_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        rocketchat_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`rocketchat_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        rocketchat_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`rocketchat_role_traefik_crowdsec_enabled`"

@@ -89,6 +89,40 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         crafty_name: crafty
         ```
 
+=== "Paths"
+
+    ??? variable string "`crafty_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        crafty_role_paths_folder: "{{ crafty_name }}"
+        ```
+
+    ??? variable string "`crafty_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        crafty_role_paths_location: "{{ server_appdata_path }}/{{ crafty_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`crafty_role_admin_username`"
+
+        ```yaml
+        # Login for the account created when Crafty is first installed. Changing
+        # these later doesn't change the existing account.
+        # Type: string
+        crafty_role_admin_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`crafty_role_admin_password`"
+
+        ```yaml
+        # Type: string
+        crafty_role_admin_password: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`crafty_role_web_subdomain`"
@@ -1182,6 +1216,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         crafty_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`crafty_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        crafty_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`crafty_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        crafty_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`crafty_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        crafty_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`crafty_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        crafty_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`crafty_role_traefik_crowdsec_enabled`"

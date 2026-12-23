@@ -88,6 +88,40 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         reposilite_name: reposilite
         ```
 
+=== "Paths"
+
+    ??? variable string "`reposilite_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        reposilite_role_paths_folder: "{{ reposilite_name }}"
+        ```
+
+    ??? variable string "`reposilite_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        reposilite_role_paths_location: "{{ server_appdata_path }}/{{ reposilite_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`reposilite_role_token_name`"
+
+        ```yaml
+        # Name and secret of the manager token Reposilite creates each time it
+        # starts.
+        # Type: string
+        reposilite_role_token_name: "{{ user.name }}"
+        ```
+
+    ??? variable string "`reposilite_role_token_secret`"
+
+        ```yaml
+        # Type: string
+        reposilite_role_token_secret: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`reposilite_role_web_subdomain`"
@@ -257,7 +291,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           TZ: "{{ tz }}"
           PUID: "{{ uid }}"
           PGID: "{{ gid }}"
-          REPOSILITE_OPTS: "--token {{ user.name }}:{{ user.pass }}"
+          REPOSILITE_OPTS: "--token {{ lookup('role_var', '_token_name', role='reposilite') }}:{{ lookup('role_var', '_token_secret', role='reposilite') }}"
         ```
 
     ??? variable dict "`reposilite_role_docker_envs_custom`"
@@ -1067,6 +1101,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         reposilite_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`reposilite_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        reposilite_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`reposilite_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        reposilite_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`reposilite_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        reposilite_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`reposilite_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        reposilite_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`reposilite_role_traefik_crowdsec_enabled`"

@@ -101,6 +101,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             timescaledb_instances: ["timescaledb", "timescaledb2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`timescaledb_role_paths_folder`{ .sb-show-on-unchecked }`timescaledb_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        timescaledb_role_paths_folder: "{{ timescaledb_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        timescaledb_role_paths_folder: "{{ timescaledb_name }}"
+        ```
+
+    ??? variable string "`timescaledb_role_paths_location`{ .sb-show-on-unchecked }`timescaledb2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        timescaledb_role_paths_location: "{{ server_appdata_path }}/{{ timescaledb_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        timescaledb2_paths_location: "{{ server_appdata_path }}/{{ timescaledb_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`timescaledb_role_docker_env_password`{ .sb-show-on-unchecked }`timescaledb2_docker_env_password`{ .sb-show-on-checked }"

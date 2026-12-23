@@ -88,6 +88,33 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         sshwifty_name: sshwifty
         ```
 
+=== "Paths"
+
+    ??? variable string "`sshwifty_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        sshwifty_role_paths_folder: "{{ sshwifty_name }}"
+        ```
+
+    ??? variable string "`sshwifty_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        sshwifty_role_paths_location: "{{ server_appdata_path }}/{{ sshwifty_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`sshwifty_role_shared_key`"
+
+        ```yaml
+        # Shared key that unlocks the Sshwifty web page. Written to Sshwifty's
+        # config only when it is first created; changing it later has no effect.
+        # Type: string
+        sshwifty_role_shared_key: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`sshwifty_role_web_subdomain`"
@@ -1073,6 +1100,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         sshwifty_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`sshwifty_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        sshwifty_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`sshwifty_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        sshwifty_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`sshwifty_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        sshwifty_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`sshwifty_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        sshwifty_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`sshwifty_role_traefik_crowdsec_enabled`"

@@ -85,6 +85,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         arcane_agent_name: arcane-agent
         ```
 
+=== "Paths"
+
+    ??? variable string "`arcane_agent_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        arcane_agent_role_paths_folder: "{{ arcane_agent_name }}"
+        ```
+
+    ??? variable string "`arcane_agent_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        arcane_agent_role_paths_location: "{{ server_appdata_path }}/{{ arcane_agent_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`arcane_agent_role_manager_url`"

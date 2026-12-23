@@ -95,6 +95,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         joplin_name: joplin
         ```
 
+=== "Paths"
+
+    ??? variable string "`joplin_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        joplin_role_paths_folder: "{{ joplin_name }}"
+        ```
+
+    ??? variable string "`joplin_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        joplin_role_paths_location: "{{ server_appdata_path }}/{{ joplin_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable bool "`joplin_role_postgres_deploy`"
@@ -1155,6 +1171,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         joplin_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`joplin_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        joplin_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`joplin_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        joplin_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`joplin_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        joplin_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`joplin_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        joplin_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`joplin_role_traefik_crowdsec_enabled`"

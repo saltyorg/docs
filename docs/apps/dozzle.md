@@ -119,6 +119,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         dozzle_name: dozzle
         ```
 
+=== "Paths"
+
+    ??? variable string "`dozzle_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        dozzle_role_paths_folder: "{{ dozzle_name }}"
+        ```
+
+    ??? variable string "`dozzle_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        dozzle_role_paths_location: "{{ server_appdata_path }}/{{ dozzle_role_paths_folder }}"
+        ```
+
 === "Docker Socket Proxy"
 
     ??? variable dict "`dozzle_docker_socket_proxy_envs`"
@@ -1150,6 +1166,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         dozzle_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`dozzle_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        dozzle_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`dozzle_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        dozzle_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`dozzle_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        dozzle_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`dozzle_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        dozzle_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`dozzle_role_traefik_crowdsec_enabled`"

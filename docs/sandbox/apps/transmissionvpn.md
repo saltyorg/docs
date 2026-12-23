@@ -88,6 +88,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         transmissionvpn_name: transmissionvpn
         ```
 
+=== "Paths"
+
+    ??? variable string "`transmissionvpn_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        transmissionvpn_role_paths_folder: "{{ transmissionvpn_name }}"
+        ```
+
+    ??? variable string "`transmissionvpn_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        transmissionvpn_role_paths_location: "{{ server_appdata_path }}/{{ transmissionvpn_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`transmissionvpn_create_tun_device`"
@@ -1135,6 +1151,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         transmissionvpn_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`transmissionvpn_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        transmissionvpn_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`transmissionvpn_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        transmissionvpn_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`transmissionvpn_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        transmissionvpn_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`transmissionvpn_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        transmissionvpn_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`transmissionvpn_role_traefik_crowdsec_enabled`"

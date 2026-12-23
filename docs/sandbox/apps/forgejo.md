@@ -86,6 +86,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         forgejo_name: forgejo
         ```
 
+=== "Paths"
+
+    ??? variable string "`forgejo_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        forgejo_role_paths_folder: "{{ forgejo_name }}"
+        ```
+
+    ??? variable string "`forgejo_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        forgejo_role_paths_location: "{{ server_appdata_path }}/{{ forgejo_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`forgejo_role_web_subdomain`"
@@ -1072,6 +1088,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         forgejo_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`forgejo_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        forgejo_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`forgejo_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        forgejo_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`forgejo_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        forgejo_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`forgejo_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        forgejo_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`forgejo_role_traefik_crowdsec_enabled`"

@@ -90,7 +90,39 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         paperless_ngx_name: paperless
         ```
 
+=== "Paths"
+
+    ??? variable string "`paperless_ngx_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        paperless_ngx_role_paths_folder: "{{ paperless_ngx_name }}"
+        ```
+
+    ??? variable string "`paperless_ngx_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        paperless_ngx_role_paths_location: "{{ server_appdata_path }}/{{ paperless_ngx_role_paths_folder }}/app"
+        ```
+
 === "Settings"
+
+    ??? variable string "`paperless_ngx_role_admin_username`"
+
+        ```yaml
+        # Login for the superuser created when Paperless-ngx first starts without
+        # one. Changing these later doesn't change the existing account.
+        # Type: string
+        paperless_ngx_role_admin_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`paperless_ngx_role_admin_password`"
+
+        ```yaml
+        # Type: string
+        paperless_ngx_role_admin_password: "{{ user.pass }}"
+        ```
 
     ??? variable bool "`paperless_ngx_role_postgres_deploy`"
 
@@ -359,8 +391,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           PAPERLESS_TIKA_GOTENBERG_ENDPOINT: http://{{ paperless_ngx_name }}-gotenberg:3000
           PAPERLESS_TIKA_ENDPOINT: "http://{{ paperless_ngx_name }}-tika:9998"
           PAPERLESS_ENABLE_HTTP_REMOTE_USER: "true"
-          PAPERLESS_ADMIN_USER: "{{ user.name }}"
-          PAPERLESS_ADMIN_PASSWORD: "{{ user.pass }}"
+          PAPERLESS_ADMIN_USER: "{{ lookup('role_var', '_admin_username', role='paperless_ngx') | string }}"
+          PAPERLESS_ADMIN_PASSWORD: "{{ lookup('role_var', '_admin_password', role='paperless_ngx') | string }}"
           PAPERLESS_SECRET_KEY: "{{ paperless_ngx_secret_key.stdout }}"
           PAPERLESS_ALLOWED_HOSTS: "*"
           PAPERLESS_CORS_ALLOWED_HOSTS: "http://127.0.0.1,http://::1,http://traefik,http://{{ paperless_ngx_name }},{{ lookup('role_var', '_web_url', role='paperless_ngx') }}"
@@ -1186,6 +1218,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         paperless_ngx_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`paperless_ngx_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        paperless_ngx_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`paperless_ngx_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        paperless_ngx_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`paperless_ngx_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        paperless_ngx_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`paperless_ngx_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        paperless_ngx_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`paperless_ngx_role_traefik_crowdsec_enabled`"

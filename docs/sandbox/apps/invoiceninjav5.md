@@ -100,10 +100,42 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
 
         ```yaml
         # Type: string
-        invoiceninjav5_name: "invoiceninja"
+        invoiceninjav5_name: invoiceninja
+        ```
+
+=== "Paths"
+
+    ??? variable string "`invoiceninjav5_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        invoiceninjav5_role_paths_folder: "{{ invoiceninjav5_name }}"
+        ```
+
+    ??? variable string "`invoiceninjav5_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        invoiceninjav5_role_paths_location: "{{ server_appdata_path }}/{{ invoiceninjav5_role_paths_folder }}"
         ```
 
 === "Settings"
+
+    ??? variable string "`invoiceninjav5_role_admin_email`"
+
+        ```yaml
+        # Login for the account created when Invoice Ninja is first set up.
+        # Changing these later doesn't change the existing account.
+        # Type: string
+        invoiceninjav5_role_admin_email: "{{ user.email }}"
+        ```
+
+    ??? variable string "`invoiceninjav5_role_admin_password`"
+
+        ```yaml
+        # Type: string
+        invoiceninjav5_role_admin_password: "{{ user.pass }}"
+        ```
 
     ??? variable bool "`invoiceninjav5_overwrite_nginx_config`"
 
@@ -301,8 +333,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           PDF_GENERATOR: "hosted_ninja"
           IS_DOCKER: "true"
           PHANTOMJS_PDF_GENERATION: "false"
-          IN_USER_EMAIL: "{{ user.email }}"
-          IN_PASSWORD: "{{ user.pass }}"
+          IN_USER_EMAIL: "{{ lookup('role_var', '_admin_email', role='invoiceninjav5') | string }}"
+          IN_PASSWORD: "{{ lookup('role_var', '_admin_password', role='invoiceninjav5') | string }}"
         ```
 
     ??? variable dict "`invoiceninjav5_role_docker_envs_custom`"
@@ -1121,6 +1153,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         invoiceninjav5_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`invoiceninjav5_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        invoiceninjav5_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`invoiceninjav5_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        invoiceninjav5_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`invoiceninjav5_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        invoiceninjav5_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`invoiceninjav5_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        invoiceninjav5_role_traefik_basicauth_username:
         ```
 
     ??? variable string "`invoiceninjav5_role_traefik_certresolver`"

@@ -87,6 +87,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         mkvtoolnix_name: mkvtoolnix
         ```
 
+=== "Paths"
+
+    ??? variable string "`mkvtoolnix_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        mkvtoolnix_role_paths_folder: "{{ mkvtoolnix_name }}"
+        ```
+
+    ??? variable string "`mkvtoolnix_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        mkvtoolnix_role_paths_location: "{{ server_appdata_path }}/{{ mkvtoolnix_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`mkvtoolnix_role_web_subdomain`"
@@ -1071,6 +1087,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         mkvtoolnix_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`mkvtoolnix_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        mkvtoolnix_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`mkvtoolnix_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        mkvtoolnix_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`mkvtoolnix_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        mkvtoolnix_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`mkvtoolnix_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        mkvtoolnix_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`mkvtoolnix_role_traefik_crowdsec_enabled`"

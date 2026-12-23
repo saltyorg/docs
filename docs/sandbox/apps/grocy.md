@@ -88,6 +88,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         grocy_name: grocy
         ```
 
+=== "Paths"
+
+    ??? variable string "`grocy_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        grocy_role_paths_folder: "{{ grocy_name }}"
+        ```
+
+    ??? variable string "`grocy_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        grocy_role_paths_location: "{{ server_appdata_path }}/{{ grocy_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`grocy_role_web_subdomain`"
@@ -1066,6 +1082,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         grocy_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`grocy_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        grocy_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`grocy_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        grocy_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`grocy_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        grocy_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`grocy_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        grocy_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`grocy_role_traefik_crowdsec_enabled`"

@@ -182,6 +182,32 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         code_server_name: code-server
         ```
 
+=== "Paths"
+
+    ??? variable string "`code_server_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        code_server_role_paths_folder: "{{ code_server_name }}"
+        ```
+
+    ??? variable string "`code_server_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        code_server_role_paths_location: "{{ server_appdata_path }}/{{ code_server_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`code_server_role_web_password`"
+
+        ```yaml
+        # Password for the code-server web page.
+        # Type: string
+        code_server_role_web_password: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`code_server_role_web_subdomain`"
@@ -350,7 +376,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         code_server_role_docker_envs_default:
           UMASK: "002"
           TZ: "{{ tz }}"
-          PASSWORD: "{{ user.pass }}"
+          PASSWORD: "{{ lookup('role_var', '_web_password', role='code_server') | string }}"
           DOCKER_USER: "{{ user.name }}"
         ```
 
@@ -1166,6 +1192,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         code_server_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`code_server_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        code_server_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`code_server_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        code_server_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`code_server_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        code_server_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`code_server_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        code_server_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`code_server_role_traefik_crowdsec_enabled`"

@@ -121,7 +121,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
 
         ```yaml
         # Type: list
-        plextraktsync_instances: ['plextraktsync']
+        plextraktsync_instances: ["plextraktsync"]
         ```
 
         !!! example "Example Override"
@@ -130,6 +130,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             # Type: list
             plextraktsync_instances: ["plextraktsync", "plextraktsync2"]
             ```
+
+=== "Paths"
+
+    ??? variable string "`plextraktsync_role_paths_folder`{ .sb-show-on-unchecked }`plextraktsync_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        plextraktsync_role_paths_folder: "{{ plextraktsync_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        plextraktsync_role_paths_folder: "{{ plextraktsync_name }}"
+        ```
+
+    ??? variable string "`plextraktsync_role_paths_location`{ .sb-show-on-unchecked }`plextraktsync2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        plextraktsync_role_paths_location: "{{ server_appdata_path }}/{{ plextraktsync_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        plextraktsync2_paths_location: "{{ server_appdata_path }}/{{ plextraktsync_role_paths_folder }}"
+        ```
 
 === "Docker"
 

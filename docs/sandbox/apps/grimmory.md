@@ -120,6 +120,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         grimmory_name: grimmory
         ```
 
+=== "Paths"
+
+    ??? variable string "`grimmory_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        grimmory_role_paths_folder: "{{ grimmory_name }}"
+        ```
+
+    ??? variable string "`grimmory_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        grimmory_role_paths_location: "{{ server_appdata_path }}/{{ grimmory_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`grimmory_role_media_subfolder`"
@@ -344,7 +360,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           TZ: "{{ tz }}"
           USER_ID: "{{ uid }}"
           GROUP_ID: "{{ gid }}"
-          DATABASE_URL: "jdbc:mariadb://{{ grimmory_name }}-mariadb:3306/{{ lookup('role_var', '_mariadb_docker_env_db', role='grimmory') }}"
+          DATABASE_URL: "jdbc:mariadb://{{ lookup('role_var', '_mariadb_name', role='grimmory') }}:3306/{{ lookup('role_var', '_mariadb_docker_env_db', role='grimmory') }}"
           DATABASE_USERNAME: "root"
           DATABASE_PASSWORD: "{{ lookup('role_var', '_docker_env_password', role='mariadb') }}"
           APP_BOOKDROP_FOLDER: "{{ lookup('role_var', '_paths_bookdrop_location', role='grimmory') }}"
@@ -467,7 +483,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
 
         ```yaml
         # Type: string
-        grimmory_role_depends_on: "{{ grimmory_name }}-mariadb"
+        grimmory_role_depends_on: "{{ lookup('role_var', '_mariadb_name', role='grimmory') }}"
         ```
 
     ??? variable string "`grimmory_role_depends_on_delay`"
@@ -1181,6 +1197,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         grimmory_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`grimmory_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        grimmory_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`grimmory_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        grimmory_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`grimmory_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        grimmory_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`grimmory_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        grimmory_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`grimmory_role_traefik_crowdsec_enabled`"

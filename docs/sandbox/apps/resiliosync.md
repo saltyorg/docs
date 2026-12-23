@@ -96,6 +96,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         resiliosync_name: resiliosync
         ```
 
+=== "Paths"
+
+    ??? variable string "`resiliosync_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        resiliosync_role_paths_folder: "{{ resiliosync_name }}"
+        ```
+
+    ??? variable string "`resiliosync_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        resiliosync_role_paths_location: "{{ server_appdata_path }}/{{ resiliosync_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`resiliosync_role_data_port`"
@@ -1085,6 +1101,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         resiliosync_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`resiliosync_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        resiliosync_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`resiliosync_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        resiliosync_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`resiliosync_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        resiliosync_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`resiliosync_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        resiliosync_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`resiliosync_role_traefik_crowdsec_enabled`"

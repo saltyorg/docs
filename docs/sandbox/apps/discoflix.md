@@ -87,6 +87,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         discoflix_name: discoflix
         ```
 
+=== "Paths"
+
+    ??? variable string "`discoflix_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        discoflix_role_paths_folder: "{{ discoflix_name }}"
+        ```
+
+    ??? variable string "`discoflix_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        discoflix_role_paths_location: "{{ server_appdata_path }}/{{ discoflix_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`discoflix_role_web_subdomain`"
@@ -1056,6 +1072,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         discoflix_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`discoflix_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        discoflix_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`discoflix_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        discoflix_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`discoflix_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        discoflix_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`discoflix_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        discoflix_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`discoflix_role_traefik_crowdsec_enabled`"

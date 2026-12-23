@@ -89,6 +89,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         chrome_name: chrome
         ```
 
+=== "Paths"
+
+    ??? variable string "`chrome_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        chrome_role_paths_folder: "{{ chrome_name }}"
+        ```
+
+    ??? variable string "`chrome_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        chrome_role_paths_location: "{{ server_appdata_path }}/{{ chrome_role_paths_folder }}"
+        ```
+
 === "Docker"
 
     <h5>Container</h5>

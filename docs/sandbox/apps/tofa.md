@@ -116,6 +116,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             tofa_instances: ["tofa", "tofa2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`tofa_role_paths_folder`{ .sb-show-on-unchecked }`tofa_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        tofa_role_paths_folder: "{{ tofa_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        tofa_role_paths_folder: "{{ tofa_name }}"
+        ```
+
+    ??? variable string "`tofa_role_paths_location`{ .sb-show-on-unchecked }`tofa2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        tofa_role_paths_location: "{{ server_appdata_path }}/{{ tofa_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        tofa2_paths_location: "{{ server_appdata_path }}/{{ tofa_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable bool "`tofa_role_open_main_ports`{ .sb-show-on-unchecked }`tofa2_open_main_ports`{ .sb-show-on-checked }"
@@ -1940,6 +1968,54 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for containers
         # Type: bool (true/false)
         tofa2_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`tofa_role_traefik_basicauth_api_enabled`{ .sb-show-on-unchecked }`tofa2_traefik_basicauth_api_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        tofa_role_traefik_basicauth_api_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        tofa2_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`tofa_role_traefik_basicauth_enabled`{ .sb-show-on-unchecked }`tofa2_traefik_basicauth_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        tofa_role_traefik_basicauth_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        tofa2_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`tofa_role_traefik_basicauth_password`{ .sb-show-on-unchecked }`tofa2_traefik_basicauth_password`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        tofa_role_traefik_basicauth_password:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        tofa2_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`tofa_role_traefik_basicauth_username`{ .sb-show-on-unchecked }`tofa2_traefik_basicauth_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        tofa_role_traefik_basicauth_username:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        tofa2_traefik_basicauth_username:
         ```
 
     ??? variable bool "`tofa_role_traefik_crowdsec_enabled`{ .sb-show-on-unchecked }`tofa2_traefik_crowdsec_enabled`{ .sb-show-on-checked }"

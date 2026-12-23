@@ -87,6 +87,47 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         pufferpanel_name: pufferpanel
         ```
 
+=== "Paths"
+
+    ??? variable string "`pufferpanel_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        pufferpanel_role_paths_folder: "{{ pufferpanel_name }}"
+        ```
+
+    ??? variable string "`pufferpanel_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        pufferpanel_role_paths_location: "{{ server_appdata_path }}/{{ pufferpanel_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`pufferpanel_role_admin_username`"
+
+        ```yaml
+        # Login for the administrator created when PufferPanel is first installed.
+        # Changing these later doesn't change the existing account.
+        # Type: string
+        pufferpanel_role_admin_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`pufferpanel_role_admin_email`"
+
+        ```yaml
+        # Type: string
+        pufferpanel_role_admin_email: "{{ user.email }}"
+        ```
+
+    ??? variable string "`pufferpanel_role_admin_password`"
+
+        ```yaml
+        # Type: string
+        pufferpanel_role_admin_password: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`pufferpanel_role_web_subdomain`"
@@ -1077,6 +1118,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         pufferpanel_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`pufferpanel_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        pufferpanel_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`pufferpanel_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        pufferpanel_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`pufferpanel_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        pufferpanel_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`pufferpanel_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        pufferpanel_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`pufferpanel_role_traefik_crowdsec_enabled`"

@@ -138,6 +138,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             lgsm_instances: ["lgsm", "lgsm2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`lgsm_role_paths_folder`{ .sb-show-on-unchecked }`lgsm_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        lgsm_role_paths_folder: "{{ lgsm_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        lgsm_role_paths_folder: "{{ lgsm_name }}"
+        ```
+
+    ??? variable string "`lgsm_role_paths_location`{ .sb-show-on-unchecked }`lgsm2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        lgsm_role_paths_location: "{{ server_appdata_path }}/{{ lgsm_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        lgsm2_paths_location: "{{ server_appdata_path }}/{{ lgsm_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`lgsm_role_web_subdomain`{ .sb-show-on-unchecked }`lgsm2_web_subdomain`{ .sb-show-on-checked }"

@@ -103,6 +103,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         membarr_name: membarr
         ```
 
+=== "Paths"
+
+    ??? variable string "`membarr_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        membarr_role_paths_folder: "{{ membarr_name }}"
+        ```
+
+    ??? variable string "`membarr_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        membarr_role_paths_location: "{{ server_appdata_path }}/{{ membarr_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`membarr_role_discord_token`"

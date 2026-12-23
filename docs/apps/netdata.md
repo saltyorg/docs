@@ -84,6 +84,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         netdata_name: netdata
         ```
 
+=== "Paths"
+
+    ??? variable string "`netdata_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        netdata_role_paths_folder: "{{ netdata_name }}"
+        ```
+
+    ??? variable string "`netdata_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        netdata_role_paths_location: "{{ server_appdata_path }}/{{ netdata_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`netdata_role_claim_token`"
@@ -1131,6 +1147,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         netdata_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`netdata_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        netdata_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`netdata_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        netdata_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`netdata_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        netdata_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`netdata_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        netdata_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`netdata_role_traefik_crowdsec_enabled`"

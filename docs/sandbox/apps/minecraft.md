@@ -129,6 +129,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             minecraft_instances: ["minecraft", "minecraft2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`minecraft_role_paths_folder`{ .sb-show-on-unchecked }`minecraft_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        minecraft_role_paths_folder: "minecraft"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        minecraft_role_paths_folder: "minecraft"
+        ```
+
+    ??? variable string "`minecraft_role_paths_location`{ .sb-show-on-unchecked }`minecraft2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        minecraft_role_paths_location: "{{ server_appdata_path }}/{{ minecraft_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        minecraft2_paths_location: "{{ server_appdata_path }}/{{ minecraft_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable bool "`minecraft_role_dynmap_router_enabled`{ .sb-show-on-unchecked }`minecraft2_dynmap_router_enabled`{ .sb-show-on-checked }"
@@ -1841,6 +1869,54 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for containers
         # Type: bool (true/false)
         minecraft2_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`minecraft_role_traefik_basicauth_api_enabled`{ .sb-show-on-unchecked }`minecraft2_traefik_basicauth_api_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        minecraft_role_traefik_basicauth_api_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        minecraft2_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`minecraft_role_traefik_basicauth_enabled`{ .sb-show-on-unchecked }`minecraft2_traefik_basicauth_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        minecraft_role_traefik_basicauth_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        minecraft2_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`minecraft_role_traefik_basicauth_password`{ .sb-show-on-unchecked }`minecraft2_traefik_basicauth_password`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        minecraft_role_traefik_basicauth_password:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        minecraft2_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`minecraft_role_traefik_basicauth_username`{ .sb-show-on-unchecked }`minecraft2_traefik_basicauth_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        minecraft_role_traefik_basicauth_username:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        minecraft2_traefik_basicauth_username:
         ```
 
     ??? variable bool "`minecraft_role_traefik_crowdsec_enabled`{ .sb-show-on-unchecked }`minecraft2_traefik_crowdsec_enabled`{ .sb-show-on-checked }"

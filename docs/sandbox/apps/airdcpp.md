@@ -88,6 +88,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         airdcpp_name: airdcpp
         ```
 
+=== "Paths"
+
+    ??? variable string "`airdcpp_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        airdcpp_role_paths_folder: "{{ airdcpp_name }}"
+        ```
+
+    ??? variable string "`airdcpp_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        airdcpp_role_paths_location: "{{ server_appdata_path }}/{{ airdcpp_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`airdcpp_role_web_subdomain`"
@@ -1079,6 +1095,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         airdcpp_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`airdcpp_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        airdcpp_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`airdcpp_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        airdcpp_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`airdcpp_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        airdcpp_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`airdcpp_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        airdcpp_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`airdcpp_role_traefik_crowdsec_enabled`"

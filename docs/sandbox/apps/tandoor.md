@@ -143,6 +143,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         tandoor_name: tandoor
         ```
 
+=== "Paths"
+
+    ??? variable string "`tandoor_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        tandoor_role_paths_folder: "{{ tandoor_name }}"
+        ```
+
+    ??? variable string "`tandoor_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        tandoor_role_paths_location: "{{ server_appdata_path }}/{{ tandoor_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable bool "`tandoor_role_postgres_deploy`"
@@ -1224,6 +1240,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         tandoor_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`tandoor_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        tandoor_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`tandoor_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        tandoor_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`tandoor_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        tandoor_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`tandoor_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        tandoor_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`tandoor_role_traefik_crowdsec_enabled`"

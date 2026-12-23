@@ -86,6 +86,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         gitea_name: gitea
         ```
 
+=== "Paths"
+
+    ??? variable string "`gitea_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        gitea_role_paths_folder: "{{ gitea_name }}"
+        ```
+
+    ??? variable string "`gitea_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        gitea_role_paths_location: "{{ server_appdata_path }}/{{ gitea_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`gitea_role_web_subdomain`"
@@ -1071,6 +1087,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         gitea_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`gitea_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        gitea_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`gitea_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        gitea_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`gitea_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        gitea_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`gitea_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        gitea_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`gitea_role_traefik_crowdsec_enabled`"

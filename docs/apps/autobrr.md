@@ -84,6 +84,40 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         autobrr_name: autobrr
         ```
 
+=== "Paths"
+
+    ??? variable string "`autobrr_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        autobrr_role_paths_folder: "{{ autobrr_name }}"
+        ```
+
+    ??? variable string "`autobrr_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        autobrr_role_paths_location: "{{ server_appdata_path }}/{{ autobrr_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`autobrr_role_admin_username`"
+
+        ```yaml
+        # Login for the account created when Autobrr is first installed. Changing these
+        # later doesn't change the existing account.
+        # Type: string
+        autobrr_role_admin_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`autobrr_role_admin_password`"
+
+        ```yaml
+        # Type: string
+        autobrr_role_admin_password: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`autobrr_role_web_subdomain`"
@@ -1063,6 +1097,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         autobrr_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`autobrr_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        autobrr_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`autobrr_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        autobrr_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`autobrr_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        autobrr_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`autobrr_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        autobrr_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`autobrr_role_traefik_crowdsec_enabled`"

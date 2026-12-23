@@ -86,6 +86,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         medusa_name: medusa
         ```
 
+=== "Paths"
+
+    ??? variable string "`medusa_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        medusa_role_paths_folder: "{{ medusa_name }}"
+        ```
+
+    ??? variable string "`medusa_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        medusa_role_paths_location: "{{ server_appdata_path }}/{{ medusa_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`medusa_role_web_subdomain`"
@@ -1067,6 +1083,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         medusa_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`medusa_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        medusa_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`medusa_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        medusa_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`medusa_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        medusa_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`medusa_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        medusa_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`medusa_role_traefik_crowdsec_enabled`"

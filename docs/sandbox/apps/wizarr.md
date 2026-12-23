@@ -107,6 +107,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
             wizarr_instances: ["wizarr", "wizarr2"]
             ```
 
+=== "Paths"
+
+    ??? variable string "`wizarr_role_paths_folder`{ .sb-show-on-unchecked }`wizarr_role_paths_folder`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        wizarr_role_paths_folder: "{{ wizarr_name }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Applies to every instance. To move one instance, set its paths_location.
+        # Type: string
+        wizarr_role_paths_folder: "{{ wizarr_name }}"
+        ```
+
+    ??? variable string "`wizarr_role_paths_location`{ .sb-show-on-unchecked }`wizarr2_paths_location`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        wizarr_role_paths_location: "{{ server_appdata_path }}/{{ wizarr_role_paths_folder }}"
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        wizarr2_paths_location: "{{ server_appdata_path }}/{{ wizarr_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`wizarr_role_web_subdomain`{ .sb-show-on-unchecked }`wizarr2_web_subdomain`{ .sb-show-on-checked }"
@@ -1765,6 +1793,54 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for containers
         # Type: bool (true/false)
         wizarr2_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`wizarr_role_traefik_basicauth_api_enabled`{ .sb-show-on-unchecked }`wizarr2_traefik_basicauth_api_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        wizarr_role_traefik_basicauth_api_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        wizarr2_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`wizarr_role_traefik_basicauth_enabled`{ .sb-show-on-unchecked }`wizarr2_traefik_basicauth_enabled`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: bool (true/false)
+        wizarr_role_traefik_basicauth_enabled:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: bool (true/false)
+        wizarr2_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`wizarr_role_traefik_basicauth_password`{ .sb-show-on-unchecked }`wizarr2_traefik_basicauth_password`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        wizarr_role_traefik_basicauth_password:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        wizarr2_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`wizarr_role_traefik_basicauth_username`{ .sb-show-on-unchecked }`wizarr2_traefik_basicauth_username`{ .sb-show-on-checked }"
+
+        ```yaml { .sb-show-on-unchecked }
+        # Type: string
+        wizarr_role_traefik_basicauth_username:
+        ```
+
+        ```yaml { .sb-show-on-checked }
+        # Type: string
+        wizarr2_traefik_basicauth_username:
         ```
 
     ??? variable bool "`wizarr_role_traefik_crowdsec_enabled`{ .sb-show-on-unchecked }`wizarr2_traefik_crowdsec_enabled`{ .sb-show-on-checked }"

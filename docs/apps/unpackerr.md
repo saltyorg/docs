@@ -96,6 +96,182 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         unpackerr_name: unpackerr
         ```
 
+=== "Paths"
+
+    ??? variable string "`unpackerr_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_paths_folder: "{{ unpackerr_name }}"
+        ```
+
+    ??? variable string "`unpackerr_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_paths_location: "{{ server_appdata_path }}/{{ unpackerr_role_paths_folder }}"
+        ```
+
+=== "Web"
+
+    ??? variable string "`unpackerr_role_web_subdomain`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_web_subdomain: "{{ unpackerr_name }}"
+        ```
+
+    ??? variable string "`unpackerr_role_web_domain`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_web_domain: "{{ user.domain }}"
+        ```
+
+    ??? variable string "`unpackerr_role_web_port`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_web_port: "5656"
+        ```
+
+    ??? variable string "`unpackerr_role_web_url`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_web_url: "{{ lookup('role_web', role='unpackerr', scheme='https') }}"
+        ```
+
+    ??? variable string "`unpackerr_role_web_auth_header`"
+
+        ```yaml
+        # Header the SSO middleware sets to the signed-in user's name. Unpackerr trusts it
+        # from the networks below instead of asking for its own login. When empty,
+        # Unpackerr asks for the Saltbox user's name and password.
+        # Type: string
+        unpackerr_role_web_auth_header: "{{ ('X-authentik-username'
+                                             if ('authentik' in lookup('role_var', '_traefik_sso_middleware', role='unpackerr'))
+                                             else ('Remote-User'
+                                                   if ('authelia' in lookup('role_var', '_traefik_sso_middleware', role='unpackerr'))
+                                                   else ''))
+                                         if (lookup('role_var', '_traefik_enabled', role='unpackerr') | bool)
+                                         else '' }}"
+        ```
+
+    ??? variable string "`unpackerr_role_web_auth_username`"
+
+        ```yaml
+        # Unpackerr's own login, used when the header above is empty. The password
+        # must be at least 8 characters.
+        # Type: string
+        unpackerr_role_web_auth_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`unpackerr_role_web_auth_password`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_web_auth_password: "{{ user.pass }}"
+        ```
+
+    ??? variable list "`unpackerr_role_web_auth_trusted_networks`"
+
+        ```yaml
+        # Networks Unpackerr trusts to set the header above. Valid values are IPv4 or
+        # IPv6 addresses and CIDRs.
+        # Type: list
+        unpackerr_role_web_auth_trusted_networks: "{{ ['172.19.0.0/16']
+                                                      + (['fd00:dead:beef::/48'] if docker_ipv6 else []) }}"
+        ```
+
+=== "DNS"
+
+    ??? variable string "`unpackerr_role_dns_record`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_dns_record: "{{ lookup('role_var', '_web_subdomain', role='unpackerr') }}"
+        ```
+
+    ??? variable string "`unpackerr_role_dns_zone`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_dns_zone: "{{ lookup('role_var', '_web_domain', role='unpackerr') }}"
+        ```
+
+    ??? variable bool "`unpackerr_role_dns_proxy`"
+
+        ```yaml
+        # Type: bool (true/false)
+        unpackerr_role_dns_proxy: "{{ dns_proxied }}"
+        ```
+
+=== "Traefik"
+
+    ??? variable string "`unpackerr_role_traefik_sso_middleware`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_traefik_sso_middleware: "{{ traefik_default_sso_middleware }}"
+        ```
+
+    ??? variable string "`unpackerr_role_traefik_middleware_default`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_traefik_middleware_default: "{{ traefik_default_middleware }}"
+        ```
+
+    ??? variable string "`unpackerr_role_traefik_middleware_custom`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_traefik_middleware_custom: ""
+        ```
+
+    ??? variable string "`unpackerr_role_traefik_middleware_default_api`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_traefik_middleware_default_api: "{{ traefik_default_middleware_api }}"
+        ```
+
+    ??? variable string "`unpackerr_role_traefik_middleware_custom_api`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_traefik_middleware_custom_api: ""
+        ```
+
+    ??? variable string "`unpackerr_role_traefik_certresolver`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_traefik_certresolver: "{{ traefik_default_certresolver }}"
+        ```
+
+    ??? variable bool "`unpackerr_role_traefik_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        unpackerr_role_traefik_enabled: true
+        ```
+
+    ??? variable bool "`unpackerr_role_traefik_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        unpackerr_role_traefik_api_enabled: false
+        ```
+
+    ??? variable string "`unpackerr_role_traefik_api_endpoint`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_traefik_api_endpoint: ""
+        ```
+
 === "Docker"
 
     <h5>Container</h5>
@@ -120,7 +296,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
 
         ```yaml
         # Type: string
-        unpackerr_role_docker_image_repo: "ghcr.io/hotio/unpackerr"
+        unpackerr_role_docker_image_repo: "ghcr.io/unpackerr/unpackerr"
         ```
 
     ??? variable string "`unpackerr_role_docker_image_tag`"
@@ -144,10 +320,15 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         ```yaml
         # Type: dict
         unpackerr_role_docker_envs_default:
-          PUID: "{{ uid }}"
-          PGID: "{{ gid }}"
           TZ: "{{ tz }}"
-          UMASK: "002"
+          UN_WEBSERVER_LISTEN_ADDR: "0.0.0.0:{{ lookup('role_var', '_web_port', role='unpackerr') }}"
+          UN_WEBSERVER_UI_PASSWORD: "{{ ('webauth:' + lookup('role_var', '_web_auth_header', role='unpackerr'))
+                                     if (lookup('role_var', '_web_auth_header', role='unpackerr') | length > 0)
+                                     else (lookup('role_var', '_web_auth_username', role='unpackerr')
+                                           ~ ':' ~ lookup('role_var', '_web_auth_password', role='unpackerr')) }}"
+          UN_WEBSERVER_UPSTREAMS: "{{ lookup('role_var', '_web_auth_trusted_networks', role='unpackerr') | join(',')
+                                   if (lookup('role_var', '_web_auth_header', role='unpackerr') | length > 0)
+                                   else omit }}"
         ```
 
     ??? variable dict "`unpackerr_role_docker_envs_custom`"
@@ -213,6 +394,15 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         ```yaml
         # Type: string
         unpackerr_role_docker_restart_policy: unless-stopped
+        ```
+
+    <h5>User</h5>
+
+    ??? variable string "`unpackerr_role_docker_user`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_docker_user: "{{ uid }}:{{ gid }}"
         ```
 
 === "Docker+"
@@ -435,13 +625,6 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         ```yaml
         # Type: list
         unpackerr_role_docker_security_opts:
-        ```
-
-    ??? variable string "`unpackerr_role_docker_user`"
-
-        ```yaml
-        # Type: string
-        unpackerr_role_docker_user:
         ```
 
     ??? variable string "`unpackerr_role_docker_userns_mode`"
@@ -852,6 +1035,14 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         unpackerr_role_diun_enabled: true
         ```
 
+    ??? variable bool "`unpackerr_role_dns_enabled`"
+
+        ```yaml
+        # Enable or disable automatic DNS record creation for the container
+        # Type: bool (true/false)
+        unpackerr_role_dns_enabled: true
+        ```
+
     ??? variable bool "`unpackerr_role_docker_controller`"
 
         ```yaml
@@ -912,5 +1103,261 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Apply owner and group recursively without changing child modes
         # Type: bool (true/false)
         unpackerr_role_paths_recursive:
+        ```
+
+    ??? variable list "`unpackerr_role_themepark_addons`"
+
+        ```yaml
+        # ThemePark addon names to enable
+        # Type: list
+        unpackerr_role_themepark_addons:
+        ```
+
+    ??? variable string "`unpackerr_role_themepark_app`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_themepark_app:
+        ```
+
+    ??? variable string "`unpackerr_role_themepark_theme`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_themepark_theme:
+        ```
+
+    ??? variable string "`unpackerr_role_traefik_api_middleware_http`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_traefik_api_middleware_http:
+        ```
+
+    ??? variable bool "`unpackerr_role_traefik_autodetect_enabled`"
+
+        ```yaml
+        # Enable Traefik autodetect middleware for the container
+        # Type: bool (true/false)
+        unpackerr_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`unpackerr_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        unpackerr_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`unpackerr_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        unpackerr_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`unpackerr_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`unpackerr_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_traefik_basicauth_username:
+        ```
+
+    ??? variable bool "`unpackerr_role_traefik_crowdsec_enabled`"
+
+        ```yaml
+        # Enable CrowdSec middleware for the container
+        # Type: bool (true/false)
+        unpackerr_role_traefik_crowdsec_enabled: false
+        ```
+
+    ??? variable bool "`unpackerr_role_traefik_error_pages_enabled`"
+
+        ```yaml
+        # Enable custom error pages middleware for the container
+        # Type: bool (true/false)
+        unpackerr_role_traefik_error_pages_enabled: false
+        ```
+
+    ??? variable bool "`unpackerr_role_traefik_gzip_enabled`"
+
+        ```yaml
+        # Enable gzip compression middleware for the container
+        # Type: bool (true/false)
+        unpackerr_role_traefik_gzip_enabled: false
+        ```
+
+    ??? variable string "`unpackerr_role_traefik_middleware_http`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_traefik_middleware_http:
+        ```
+
+    ??? variable bool "`unpackerr_role_traefik_middleware_http_api_insecure`"
+
+        ```yaml
+        # Type: bool (true/false)
+        unpackerr_role_traefik_middleware_http_api_insecure:
+        ```
+
+    ??? variable bool "`unpackerr_role_traefik_middleware_http_insecure`"
+
+        ```yaml
+        # Type: bool (true/false)
+        unpackerr_role_traefik_middleware_http_insecure:
+        ```
+
+    ??? variable string "`unpackerr_role_traefik_priority`"
+
+        ```yaml
+        # Type: string
+        unpackerr_role_traefik_priority:
+        ```
+
+    ??? variable bool "`unpackerr_role_traefik_robot_enabled`"
+
+        ```yaml
+        # Enable robots.txt middleware for the container
+        # Type: bool (true/false)
+        unpackerr_role_traefik_robot_enabled: true
+        ```
+
+    ??? variable bool "`unpackerr_role_traefik_tailscale_enabled`"
+
+        ```yaml
+        # Enable Tailscale-specific Traefik configuration for the container
+        # Type: bool (true/false)
+        unpackerr_role_traefik_tailscale_enabled: false
+        ```
+
+    ??? variable bool "`unpackerr_role_traefik_wildcard_enabled`"
+
+        ```yaml
+        # Enable wildcard certificate for the container
+        # Type: bool (true/false)
+        unpackerr_role_traefik_wildcard_enabled: true
+        ```
+
+    ??? variable string "`unpackerr_role_web_api_http_port`"
+
+        ```yaml
+        # Type: string (quoted number)
+        unpackerr_role_web_api_http_port:
+        ```
+
+    ??? variable string "`unpackerr_role_web_api_http_scheme`"
+
+        ```yaml
+        # Type: string ("http"/"https")
+        unpackerr_role_web_api_http_scheme:
+        ```
+
+    ??? variable dict "`unpackerr_role_web_api_http_serverstransport`"
+
+        ```yaml
+        # Type: dict/omit
+        unpackerr_role_web_api_http_serverstransport:
+        ```
+
+    ??? variable string "`unpackerr_role_web_api_port`"
+
+        ```yaml
+        # Type: string (quoted number)
+        unpackerr_role_web_api_port:
+        ```
+
+    ??? variable string "`unpackerr_role_web_api_scheme`"
+
+        ```yaml
+        # Type: string ("http"/"https")
+        unpackerr_role_web_api_scheme:
+        ```
+
+    ??? variable dict "`unpackerr_role_web_api_serverstransport`"
+
+        ```yaml
+        # Type: dict/omit
+        unpackerr_role_web_api_serverstransport:
+        ```
+
+    ??? variable list "`unpackerr_role_web_fqdn_override`"
+
+        ```yaml
+        # Override the Traefik fully qualified domain name (FQDN) for the container
+        # Type: list
+        unpackerr_role_web_fqdn_override:
+        ```
+
+        !!! example "Example Override"
+
+            ```yaml
+            unpackerr_role_web_fqdn_override:
+              - "{{ traefik_host }}"
+              - "unpackerr2.{{ user.domain }}"
+              - "unpackerr.otherdomain.tld"
+            ```
+
+            Note: Include `{{ traefik_host }}` to preserve the default FQDN alongside your custom entries
+
+
+    ??? variable string "`unpackerr_role_web_host_override`"
+
+        ```yaml
+        # Override the Traefik web host configuration for the container
+        # Type: string
+        unpackerr_role_web_host_override:
+        ```
+
+        !!! example "Example Override"
+
+            ```yaml
+            unpackerr_role_web_host_override: "Host(`{{ traefik_host }}`) || Host(`{{ 'unpackerr2.' + user.domain }}`)"
+            ```
+
+            Note: Use `{{ traefik_host }}` to include the default host configuration in your custom rule
+
+
+    ??? variable string "`unpackerr_role_web_http_port`"
+
+        ```yaml
+        # Type: string (quoted number)
+        unpackerr_role_web_http_port:
+        ```
+
+    ??? variable string "`unpackerr_role_web_http_scheme`"
+
+        ```yaml
+        # Type: string ("http"/"https")
+        unpackerr_role_web_http_scheme:
+        ```
+
+    ??? variable dict "`unpackerr_role_web_http_serverstransport`"
+
+        ```yaml
+        # Type: dict/omit
+        unpackerr_role_web_http_serverstransport:
+        ```
+
+    ??? variable string "`unpackerr_role_web_scheme`"
+
+        ```yaml
+        # URL scheme to use for web access to the container
+        # Type: string ("http"/"https")
+        unpackerr_role_web_scheme:
+        ```
+
+    ??? variable dict "`unpackerr_role_web_serverstransport`"
+
+        ```yaml
+        # Type: dict/omit
+        unpackerr_role_web_serverstransport:
         ```
 <!-- END SALTBOX MANAGED VARIABLES SECTION -->

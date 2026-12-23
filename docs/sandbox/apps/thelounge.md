@@ -87,6 +87,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         thelounge_name: thelounge
         ```
 
+=== "Paths"
+
+    ??? variable string "`thelounge_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        thelounge_role_paths_folder: "{{ thelounge_name }}"
+        ```
+
+    ??? variable string "`thelounge_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        thelounge_role_paths_location: "{{ server_appdata_path }}/{{ thelounge_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`thelounge_role_web_subdomain`"
@@ -1065,6 +1081,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         thelounge_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`thelounge_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        thelounge_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`thelounge_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        thelounge_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`thelounge_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        thelounge_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`thelounge_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        thelounge_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`thelounge_role_traefik_crowdsec_enabled`"

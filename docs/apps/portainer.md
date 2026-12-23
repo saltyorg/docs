@@ -98,6 +98,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         portainer_name: portainer
         ```
 
+=== "Paths"
+
+    ??? variable string "`portainer_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        portainer_role_paths_folder: "{{ portainer_name }}"
+        ```
+
+    ??? variable string "`portainer_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        portainer_role_paths_location: "{{ server_appdata_path }}/{{ portainer_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable bool "`portainer_role_business_edition`"
@@ -105,6 +121,23 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         ```yaml
         # Type: bool (true/false)
         portainer_role_business_edition: false
+        ```
+
+    ??? variable string "`portainer_role_admin_username`"
+
+        ```yaml
+        # Login for the administrator created when Portainer is first installed. The
+        # password must be 12 to 72 characters, or the account isn't created. Changing
+        # these later doesn't change the existing account.
+        # Type: string
+        portainer_role_admin_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`portainer_role_admin_password`"
+
+        ```yaml
+        # Type: string
+        portainer_role_admin_password: "{{ user.pass }}"
         ```
 
 === "Web"
@@ -1104,6 +1137,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         portainer_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`portainer_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        portainer_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`portainer_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        portainer_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`portainer_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        portainer_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`portainer_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        portainer_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`portainer_role_traefik_crowdsec_enabled`"

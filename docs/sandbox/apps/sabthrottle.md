@@ -93,6 +93,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         sabthrottle_name: sabthrottle
         ```
 
+=== "Paths"
+
+    ??? variable string "`sabthrottle_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        sabthrottle_role_paths_folder: "{{ sabthrottle_name }}"
+        ```
+
+    ??? variable string "`sabthrottle_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        sabthrottle_role_paths_location: "{{ server_appdata_path }}/{{ sabthrottle_role_paths_folder }}"
+        ```
+
 === "Docker"
 
     <h5>Container</h5>

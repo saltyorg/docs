@@ -152,6 +152,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         qbit_manage_name: qbit-manage
         ```
 
+=== "Paths"
+
+    ??? variable string "`qbit_manage_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        qbit_manage_role_paths_folder: "{{ qbit_manage_name }}"
+        ```
+
+    ??? variable string "`qbit_manage_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        qbit_manage_role_paths_location: "{{ server_appdata_path }}/{{ qbit_manage_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`qbit_manage_role_qbt_run`"
@@ -1278,6 +1294,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         qbit_manage_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`qbit_manage_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        qbit_manage_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`qbit_manage_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        qbit_manage_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`qbit_manage_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        qbit_manage_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`qbit_manage_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        qbit_manage_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`qbit_manage_role_traefik_crowdsec_enabled`"

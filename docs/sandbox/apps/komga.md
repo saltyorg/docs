@@ -93,6 +93,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         komga_name: komga
         ```
 
+=== "Paths"
+
+    ??? variable string "`komga_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        komga_role_paths_folder: "{{ komga_name }}"
+        ```
+
+    ??? variable string "`komga_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        komga_role_paths_location: "{{ server_appdata_path }}/{{ komga_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`komga_role_web_subdomain`"
@@ -1072,6 +1088,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         komga_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`komga_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        komga_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`komga_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        komga_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`komga_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        komga_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`komga_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        komga_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`komga_role_traefik_crowdsec_enabled`"

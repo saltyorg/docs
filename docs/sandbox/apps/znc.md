@@ -91,6 +91,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         znc_name: znc
         ```
 
+=== "Paths"
+
+    ??? variable string "`znc_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        znc_role_paths_folder: "{{ znc_name }}"
+        ```
+
+    ??? variable string "`znc_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        znc_role_paths_location: "{{ server_appdata_path }}/{{ znc_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`znc_role_web_subdomain`"
@@ -1080,6 +1096,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         znc_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`znc_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        znc_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`znc_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        znc_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`znc_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        znc_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`znc_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        znc_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`znc_role_traefik_crowdsec_enabled`"

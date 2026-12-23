@@ -93,6 +93,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         n8n_name: n8n
         ```
 
+=== "Paths"
+
+    ??? variable string "`n8n_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        n8n_role_paths_folder: "{{ n8n_name }}"
+        ```
+
+    ??? variable string "`n8n_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        n8n_role_paths_location: "{{ server_appdata_path }}/{{ n8n_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable bool "`n8n_role_postgres_deploy`"
@@ -1238,6 +1254,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         n8n_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`n8n_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        n8n_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`n8n_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        n8n_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`n8n_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        n8n_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`n8n_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        n8n_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`n8n_role_traefik_crowdsec_enabled`"

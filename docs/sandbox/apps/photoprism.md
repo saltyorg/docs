@@ -94,6 +94,33 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         photoprism_name: photoprism
         ```
 
+=== "Paths"
+
+    ??? variable string "`photoprism_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        photoprism_role_paths_folder: "{{ photoprism_name }}"
+        ```
+
+    ??? variable string "`photoprism_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        photoprism_role_paths_location: "{{ server_appdata_path }}/{{ photoprism_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`photoprism_role_admin_password`"
+
+        ```yaml
+        # Password for PhotoPrism's admin account, set when PhotoPrism first starts.
+        # It must be at least 8 characters. Changing it later has no effect.
+        # Type: string
+        photoprism_role_admin_password: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`photoprism_role_web_subdomain`"
@@ -296,7 +323,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         ```yaml
         # Type: dict
         photoprism_role_docker_envs_default:
-          PHOTOPRISM_ADMIN_PASSWORD: "{{ user.pass }}"
+          PHOTOPRISM_ADMIN_PASSWORD: "{{ lookup('role_var', '_admin_password', role='photoprism') | string }}"
           PHOTOPRISM_AUTH_MODE: "password"
           PHOTOPRISM_SITE_URL: "{{ lookup('role_var', '_web_url', role='photoprism') }}"
           PHOTOPRISM_ORIGINALS_LIMIT: "5000"
@@ -1113,6 +1140,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         photoprism_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`photoprism_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        photoprism_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`photoprism_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        photoprism_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`photoprism_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        photoprism_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`photoprism_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        photoprism_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`photoprism_role_traefik_crowdsec_enabled`"

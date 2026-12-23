@@ -80,6 +80,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         koito_name: koito
         ```
 
+=== "Paths"
+
+    ??? variable string "`koito_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        koito_role_paths_folder: "{{ koito_name }}"
+        ```
+
+    ??? variable string "`koito_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        koito_role_paths_location: "{{ server_appdata_path }}/{{ koito_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`koito_role_default_username`"
@@ -445,8 +461,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Type: dict
         koito_role_docker_envs_default:
           TZ: "{{ tz }}"
-          KOITO_DEFAULT_USERNAME: "{{ lookup('role_var', '_default_username', role='koito') }}"
-          KOITO_DEFAULT_PASSWORD: "{{ lookup('role_var', '_default_password', role='koito') }}"
+          KOITO_DEFAULT_USERNAME: "{{ lookup('role_var', '_default_username', role='koito') | string }}"
+          KOITO_DEFAULT_PASSWORD: "{{ lookup('role_var', '_default_password', role='koito') | string }}"
           KOITO_DEFAULT_THEME: "{{ lookup('role_var', '_default_theme', role='koito') }}"
           KOITO_LOGIN_GATE: "{{ lookup('role_var', '_login_gate', role='koito') }}"
           KOITO_BIND_ADDR: "{{ lookup('role_var', '_bind_addr', role='koito', default=omit, default_if_empty=true) }}"
@@ -1288,6 +1304,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         koito_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`koito_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        koito_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`koito_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        koito_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`koito_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        koito_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`koito_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        koito_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`koito_role_traefik_crowdsec_enabled`"

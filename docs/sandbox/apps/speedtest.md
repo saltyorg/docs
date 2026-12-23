@@ -86,6 +86,32 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         speedtest_name: speedtest
         ```
 
+=== "Paths"
+
+    ??? variable string "`speedtest_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        speedtest_role_paths_folder: "{{ speedtest_name }}"
+        ```
+
+    ??? variable string "`speedtest_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        speedtest_role_paths_location: "{{ server_appdata_path }}/{{ speedtest_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`speedtest_role_stats_password`"
+
+        ```yaml
+        # Password for LibreSpeed's statistics page.
+        # Type: string
+        speedtest_role_stats_password: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`speedtest_role_web_subdomain`"
@@ -279,7 +305,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           PUID: "{{ uid }}"
           PGID: "{{ gid }}"
           TZ: "{{ tz }}"
-          PASSWORD: "{{ user.pass }}"
+          PASSWORD: "{{ lookup('role_var', '_stats_password', role='speedtest') | string }}"
           DB_TYPE: "sqlite"
           DOCKER_MODS: "{{ 'ghcr.io/themepark-dev/theme.park:librespeed' if lookup('role_var', '_themepark_enabled', role='speedtest') else omit }}"
           TP_DOMAIN: "{{ lookup('role_var', '_themepark_domain', role='speedtest') }}"
@@ -1088,6 +1114,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         speedtest_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`speedtest_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        speedtest_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`speedtest_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        speedtest_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`speedtest_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        speedtest_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`speedtest_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        speedtest_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`speedtest_role_traefik_crowdsec_enabled`"

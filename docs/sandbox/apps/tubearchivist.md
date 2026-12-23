@@ -98,7 +98,39 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         tubearchivist_name: tubearchivist
         ```
 
+=== "Paths"
+
+    ??? variable string "`tubearchivist_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        tubearchivist_role_paths_folder: "{{ tubearchivist_name }}"
+        ```
+
+    ??? variable string "`tubearchivist_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        tubearchivist_role_paths_location: "{{ server_appdata_path }}/{{ tubearchivist_role_paths_folder }}/app"
+        ```
+
 === "Settings"
+
+    ??? variable string "`tubearchivist_role_admin_username`"
+
+        ```yaml
+        # Login for the superuser created when Tube Archivist first starts without
+        # one. Changing these later doesn't change the existing account.
+        # Type: string
+        tubearchivist_role_admin_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`tubearchivist_role_admin_password`"
+
+        ```yaml
+        # Type: string
+        tubearchivist_role_admin_password: "{{ user.pass }}"
+        ```
 
     ??? variable string "`tubearchivist_role_enable_cast`"
 
@@ -294,8 +326,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           TA_AUTH_PROXY_USERNAME_HEADER: "{{ lookup('role_var', '_docker_envs_http_header', role='tubearchivist')
                                           if (lookup('role_var', '_traefik_sso_middleware', role='tubearchivist') | length > 0)
                                           else omit }}"
-          TA_USERNAME: "{{ user.name }}"
-          TA_PASSWORD: "{{ user.pass }}"
+          TA_USERNAME: "{{ lookup('role_var', '_admin_username', role='tubearchivist') | string }}"
+          TA_PASSWORD: "{{ lookup('role_var', '_admin_password', role='tubearchivist') | string }}"
           ELASTIC_PASSWORD: "{{ lookup('role_var', '_docker_env_password', role='elasticsearch') }}"
           ENABLE_CAST: "{{ lookup('role_var', '_enable_cast', role='tubearchivist') }}"
         ```
@@ -1107,6 +1139,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         tubearchivist_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`tubearchivist_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        tubearchivist_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`tubearchivist_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        tubearchivist_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`tubearchivist_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        tubearchivist_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`tubearchivist_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        tubearchivist_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`tubearchivist_role_traefik_crowdsec_enabled`"

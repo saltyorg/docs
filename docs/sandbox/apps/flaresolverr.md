@@ -95,6 +95,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         flaresolverr_name: flaresolverr
         ```
 
+=== "Paths"
+
+    ??? variable string "`flaresolverr_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        flaresolverr_role_paths_folder: "{{ flaresolverr_name }}"
+        ```
+
+    ??? variable string "`flaresolverr_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        flaresolverr_role_paths_location: "{{ server_appdata_path }}/{{ flaresolverr_role_paths_folder }}"
+        ```
+
 === "Docker"
 
     <h5>Container</h5>

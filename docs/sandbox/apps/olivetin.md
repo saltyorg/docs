@@ -91,6 +91,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         olivetin_name: olivetin
         ```
 
+=== "Paths"
+
+    ??? variable string "`olivetin_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        olivetin_role_paths_folder: "{{ olivetin_name }}"
+        ```
+
+    ??? variable string "`olivetin_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        olivetin_role_paths_location: "{{ server_appdata_path }}/{{ olivetin_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`olivetin_role_web_subdomain`"
@@ -1070,6 +1086,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         olivetin_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`olivetin_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        olivetin_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`olivetin_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        olivetin_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`olivetin_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        olivetin_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`olivetin_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        olivetin_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`olivetin_role_traefik_crowdsec_enabled`"

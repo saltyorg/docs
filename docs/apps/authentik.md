@@ -201,6 +201,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         authentik_name: authentik
         ```
 
+=== "Paths"
+
+    ??? variable string "`authentik_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        authentik_role_paths_folder: "{{ authentik_name }}"
+        ```
+
+    ??? variable string "`authentik_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        authentik_role_paths_location: "{{ server_appdata_path }}/{{ authentik_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`authentik_role_email_host`"
@@ -545,7 +561,7 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
 
         ```yaml
         # Type: string
-        authentik_role_docker_image_tag: "2026.8"
+        authentik_role_docker_image_tag: "2026.11"
         ```
 
     ??? variable string "`authentik_role_docker_image`"
@@ -1432,6 +1448,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         authentik_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`authentik_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        authentik_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`authentik_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        authentik_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`authentik_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        authentik_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`authentik_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        authentik_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`authentik_role_traefik_crowdsec_enabled`"

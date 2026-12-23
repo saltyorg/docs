@@ -88,6 +88,41 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         healthchecks_name: healthchecks
         ```
 
+=== "Paths"
+
+    ??? variable string "`healthchecks_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        healthchecks_role_paths_folder: "{{ healthchecks_name }}"
+        ```
+
+    ??? variable string "`healthchecks_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        healthchecks_role_paths_location: "{{ server_appdata_path }}/{{ healthchecks_role_paths_folder }}"
+        ```
+
+=== "Settings"
+
+    ??? variable string "`healthchecks_role_admin_email`"
+
+        ```yaml
+        # Healthchecks creates a superuser with this email and password when no
+        # account with that email exists. Changing the password later doesn't change
+        # an existing account.
+        # Type: string
+        healthchecks_role_admin_email: "{{ user.email }}"
+        ```
+
+    ??? variable string "`healthchecks_role_admin_password`"
+
+        ```yaml
+        # Type: string
+        healthchecks_role_admin_password: "{{ user.pass }}"
+        ```
+
 === "Web"
 
     ??? variable string "`healthchecks_role_web_subdomain`"
@@ -260,8 +295,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           APPRISE_ENABLED: "True"
           SITE_ROOT: "{{ lookup('role_var', '_web_url', role='healthchecks') }}"
           SITE_NAME: "{{ healthchecks_name }}"
-          SUPERUSER_EMAIL: "{{ user.email }}"
-          SUPERUSER_PASSWORD: "{{ user.pass }}"
+          SUPERUSER_EMAIL: "{{ lookup('role_var', '_admin_email', role='healthchecks') | string }}"
+          SUPERUSER_PASSWORD: "{{ lookup('role_var', '_admin_password', role='healthchecks') | string }}"
           SECRET_KEY: "{{ lookup('password', '/dev/null', chars=['ascii_letters', 'digits'], length=16) }}"
         ```
 
@@ -1074,6 +1109,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         healthchecks_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`healthchecks_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        healthchecks_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`healthchecks_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        healthchecks_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`healthchecks_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        healthchecks_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`healthchecks_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        healthchecks_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`healthchecks_role_traefik_crowdsec_enabled`"

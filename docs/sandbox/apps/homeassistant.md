@@ -96,6 +96,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         homeassistant_name: homeassistant
         ```
 
+=== "Paths"
+
+    ??? variable string "`homeassistant_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        homeassistant_role_paths_folder: "{{ homeassistant_name }}"
+        ```
+
+    ??? variable string "`homeassistant_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        homeassistant_role_paths_location: "{{ server_appdata_path }}/{{ homeassistant_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`homeassistant_role_web_subdomain`"
@@ -1080,6 +1096,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         homeassistant_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`homeassistant_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        homeassistant_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`homeassistant_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        homeassistant_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`homeassistant_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        homeassistant_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`homeassistant_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        homeassistant_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`homeassistant_role_traefik_crowdsec_enabled`"

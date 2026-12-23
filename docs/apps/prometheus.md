@@ -95,6 +95,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         prometheus_name: prometheus
         ```
 
+=== "Paths"
+
+    ??? variable string "`prometheus_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        prometheus_role_paths_folder: "{{ prometheus_name }}"
+        ```
+
+    ??? variable string "`prometheus_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        prometheus_role_paths_location: "{{ server_appdata_path }}/{{ prometheus_role_paths_folder }}"
+        ```
+
 === "Config"
 
     ??? variable string "`prometheus_role_retention`"
@@ -174,11 +190,36 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         prometheus_role_traefik_sso_middleware: ""
         ```
 
+    ??? variable bool "`prometheus_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Asks for a login before showing Prometheus's web page. If you turn this off,
+        # consider setting an SSO middleware above instead.
+        # Type: bool (true/false)
+        prometheus_role_traefik_basicauth_enabled: true
+        ```
+
+    ??? variable string "`prometheus_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Login for Prometheus's web page. Changes take effect the next time Prometheus
+        # is installed.
+        # Type: string
+        prometheus_role_traefik_basicauth_username: "{{ user.name }}"
+        ```
+
+    ??? variable string "`prometheus_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        prometheus_role_traefik_basicauth_password: "{{ user.pass }}"
+        ```
+
     ??? variable string "`prometheus_role_traefik_middleware_default`"
 
         ```yaml
         # Type: string
-        prometheus_role_traefik_middleware_default: "{{ traefik_default_middleware + ',prometheus-auth' }}"
+        prometheus_role_traefik_middleware_default: "{{ traefik_default_middleware }}"
         ```
 
     ??? variable string "`prometheus_role_traefik_middleware_custom`"
@@ -324,23 +365,6 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         ```yaml
         # Type: list
         prometheus_role_docker_volumes_custom: []
-        ```
-
-    <h5>Labels</h5>
-
-    ??? variable dict "`prometheus_role_docker_labels_default`"
-
-        ```yaml
-        # Type: dict
-        prometheus_role_docker_labels_default:
-          traefik.http.middlewares.prometheus-auth.basicauth.usersfile: "/etc/traefik/auth"
-        ```
-
-    ??? variable dict "`prometheus_role_docker_labels_custom`"
-
-        ```yaml
-        # Type: dict
-        prometheus_role_docker_labels_custom: {}
         ```
 
     <h5>Hostname</h5>
@@ -932,6 +956,13 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         prometheus_role_docker_env_file:
         ```
 
+    ??? variable dict "`prometheus_role_docker_labels`"
+
+        ```yaml
+        # Type: dict
+        prometheus_role_docker_labels:
+        ```
+
     ??? variable bool "`prometheus_role_docker_labels_use_common`"
 
         ```yaml
@@ -1114,6 +1145,13 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         prometheus_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`prometheus_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        prometheus_role_traefik_basicauth_api_enabled:
         ```
 
     ??? variable bool "`prometheus_role_traefik_crowdsec_enabled`"

@@ -86,6 +86,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         kavita_name: kavita
         ```
 
+=== "Paths"
+
+    ??? variable string "`kavita_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        kavita_role_paths_folder: "{{ kavita_name }}"
+        ```
+
+    ??? variable string "`kavita_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        kavita_role_paths_location: "{{ server_appdata_path }}/{{ kavita_role_paths_folder }}"
+        ```
+
 === "Web"
 
     ??? variable string "`kavita_role_web_subdomain`"
@@ -1062,6 +1078,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         kavita_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`kavita_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        kavita_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`kavita_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        kavita_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`kavita_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        kavita_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`kavita_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        kavita_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`kavita_role_traefik_crowdsec_enabled`"

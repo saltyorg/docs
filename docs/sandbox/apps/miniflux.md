@@ -86,6 +86,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         miniflux_name: miniflux
         ```
 
+=== "Paths"
+
+    ??? variable string "`miniflux_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        miniflux_role_paths_folder: "{{ miniflux_name }}"
+        ```
+
+    ??? variable string "`miniflux_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        miniflux_role_paths_location: "{{ server_appdata_path }}/{{ miniflux_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`miniflux_role_admin_username`"
@@ -377,8 +393,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           DATABASE_URL: "{{ lookup('role_var', '_database_url', role='miniflux') }}"
           RUN_MIGRATIONS: "{{ lookup('role_var', '_run_migrations', role='miniflux') }}"
           CREATE_ADMIN: "{{ lookup('role_var', '_create_admin', role='miniflux') }}"
-          ADMIN_USERNAME: "{{ lookup('role_var', '_admin_username', role='miniflux') }}"
-          ADMIN_PASSWORD: "{{ lookup('role_var', '_admin_password', role='miniflux') }}"
+          ADMIN_USERNAME: "{{ lookup('role_var', '_admin_username', role='miniflux') | string }}"
+          ADMIN_PASSWORD: "{{ lookup('role_var', '_admin_password', role='miniflux') | string }}"
         ```
 
     ??? variable dict "`miniflux_role_docker_envs_custom`"
@@ -1187,6 +1203,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         miniflux_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`miniflux_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        miniflux_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`miniflux_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        miniflux_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`miniflux_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        miniflux_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`miniflux_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        miniflux_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`miniflux_role_traefik_crowdsec_enabled`"

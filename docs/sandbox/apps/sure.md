@@ -80,6 +80,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         sure_name: sure
         ```
 
+=== "Paths"
+
+    ??? variable string "`sure_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        sure_role_paths_folder: "{{ sure_name }}"
+        ```
+
+    ??? variable string "`sure_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        sure_role_paths_location: "{{ server_appdata_path }}/{{ sure_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`sure_role_onboarding_state`"
@@ -532,8 +548,8 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
           POSTGRES_PASSWORD: "{{ lookup('role_var', '_postgres_password', role='sure', default=lookup('role_var', '_docker_env_password', role='postgres'), default_if_empty=true) }}"
           POSTGRES_DB: "{{ lookup('role_var', '_postgres_docker_env_db', role='sure') }}"
           REDIS_URL: "redis://{{ lookup('role_var', '_redis_name', role='sure') }}:6379/1"
-          SIDEKIQ_WEB_USERNAME: "{{ lookup('role_var', '_sidekiq_web_username', role='sure') }}"
-          SIDEKIQ_WEB_PASSWORD: "{{ lookup('role_var', '_sidekiq_web_password', role='sure') }}"
+          SIDEKIQ_WEB_USERNAME: "{{ lookup('role_var', '_sidekiq_web_username', role='sure') | string }}"
+          SIDEKIQ_WEB_PASSWORD: "{{ lookup('role_var', '_sidekiq_web_password', role='sure') | string }}"
           OPENAI_ACCESS_TOKEN: "{{ lookup('role_var', '_openai_access_token', role='sure', default=omit, default_if_empty=true) }}"
           OPENAI_MODEL: "{{ lookup('role_var', '_openai_model', role='sure', default=omit, default_if_empty=true) }}"
           OPENAI_URI_BASE: "{{ lookup('role_var', '_openai_uri_base', role='sure', default=omit, default_if_empty=true) }}"
@@ -1365,6 +1381,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         sure_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`sure_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        sure_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`sure_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        sure_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`sure_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        sure_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`sure_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        sure_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`sure_role_traefik_crowdsec_enabled`"

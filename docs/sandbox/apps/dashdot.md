@@ -86,6 +86,22 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         dashdot_name: dashdot
         ```
 
+=== "Paths"
+
+    ??? variable string "`dashdot_role_paths_folder`"
+
+        ```yaml
+        # Type: string
+        dashdot_role_paths_folder: "{{ dashdot_name }}"
+        ```
+
+    ??? variable string "`dashdot_role_paths_location`"
+
+        ```yaml
+        # Type: string
+        dashdot_role_paths_location: "{{ server_appdata_path }}/{{ dashdot_role_paths_folder }}"
+        ```
+
 === "Settings"
 
     ??? variable string "`dashdot_role_show_host`"
@@ -1163,6 +1179,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         # Enable Traefik autodetect middleware for the container
         # Type: bool (true/false)
         dashdot_role_traefik_autodetect_enabled: false
+        ```
+
+    ??? variable bool "`dashdot_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        dashdot_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`dashdot_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        dashdot_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`dashdot_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        dashdot_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`dashdot_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        dashdot_role_traefik_basicauth_username:
         ```
 
     ??? variable bool "`dashdot_role_traefik_crowdsec_enabled`"

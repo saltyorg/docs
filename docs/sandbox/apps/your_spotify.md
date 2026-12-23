@@ -1044,6 +1044,34 @@ Variables can be customized using the [Inventory](/saltbox/inventory/index.md#ov
         your_spotify_role_traefik_autodetect_enabled: false
         ```
 
+    ??? variable bool "`your_spotify_role_traefik_basicauth_api_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        your_spotify_role_traefik_basicauth_api_enabled:
+        ```
+
+    ??? variable bool "`your_spotify_role_traefik_basicauth_enabled`"
+
+        ```yaml
+        # Type: bool (true/false)
+        your_spotify_role_traefik_basicauth_enabled:
+        ```
+
+    ??? variable string "`your_spotify_role_traefik_basicauth_password`"
+
+        ```yaml
+        # Type: string
+        your_spotify_role_traefik_basicauth_password:
+        ```
+
+    ??? variable string "`your_spotify_role_traefik_basicauth_username`"
+
+        ```yaml
+        # Type: string
+        your_spotify_role_traefik_basicauth_username:
+        ```
+
     ??? variable bool "`your_spotify_role_traefik_crowdsec_enabled`"
 
         ```yaml

@@ -75,7 +75,7 @@ jobs:
       - name: Install sb binary (for CLI help generation)
         env:
           SB_REPO: saltyorg/sb-rust
-          SB_TAG: 1.0.0
+          SB_TAG: 1.0.1
         run: |
           dir="$RUNNER_TEMP/sb-bin"
           mkdir -p "$dir"
